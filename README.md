@@ -20,7 +20,6 @@ reproducible cleaning + SQL pipeline, and a live, interactive 8-tab analytics
 dashboard — built to showcase a full data-analyst workflow from raw export
 to decision-ready product.
 
-**Live dashboard:** https://claude.ai/artifact/WbqLpAsY4FAkwbwPPbPvk9
 **Run it yourself, locally:** see [`webapp/`](webapp/) — a standalone React app, same 8 tabs, same data (details below).
 
 ---
