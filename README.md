@@ -188,14 +188,14 @@ render it, with no business logic duplicated between them.
 
 | Layer | Technology | Used for |
 |---|---|---|
-| Data generation & processing | **Python** (pandas, numpy) | Synthetic data generation, cleaning, feature engineering |
-| Forecasting & statistics | **Python** (`numpy.polyfit`) | Demand forecasting, Gini/Lorenz computation |
-| Querying | **SQLite** | Business-question queries (`sql/business_questions.sql`) |
-| Visualization (reference dashboard) | **D3.js v7** | Bar, line, grouped bar, heatmap, and Lorenz curve charts |
-| Visualization (standalone webapp) | **React + Vite + Recharts** | The local-first rebuild in `webapp/` |
-| Front end (reference dashboard) | **HTML / CSS / vanilla JS** | Built on Claude's Dashboard artifact framework — document-store-backed, reactive `dash.draw` rendering |
-| Design system | **Google Stitch** | Color system, typography, and motion spec (`dashboard/design_system.md`) |
-| Containerization | **Docker / docker-compose** | One-command pipeline + webapp reproduction |
+| Data generation & processing | ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white) | Synthetic data generation, cleaning, feature engineering |
+| Forecasting & statistics | ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white) | Demand forecasting (`numpy.polyfit`), Gini/Lorenz computation |
+| Querying | ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white) | Business-question queries (`sql/business_questions.sql`) |
+| Visualization (reference dashboard) | ![D3.js](https://img.shields.io/badge/D3.js-F9A03C?logo=d3dotjs&logoColor=white) | Bar, line, grouped bar, heatmap, and Lorenz curve charts |
+| Visualization (standalone webapp) | ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white) ![Recharts](https://img.shields.io/badge/Recharts-22B5BF?logoColor=white) | The local-first rebuild in `webapp/` |
+| Front end (reference dashboard) | ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) | Built on Claude's Dashboard artifact framework — document-store-backed, reactive `dash.draw` rendering |
+| Design system | ![Google Stitch](https://img.shields.io/badge/Google_Stitch-4285F4?logo=google&logoColor=white) | Color system, typography, and motion spec (`dashboard/design_system.md`) |
+| Containerization | ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) | One-command pipeline + webapp reproduction |
 
 **Python (pandas, numpy)**
 Owns the data layer end to end: generating the synthetic, intentionally messy raw export, cleaning and deduplicating it, and engineering the derived fields the SQL layer and dashboards depend on.
