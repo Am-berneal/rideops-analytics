@@ -104,17 +104,24 @@ notes below).
 
 ## ✦ Screenshots
 
-<p align="center">
-  <img src="dashboard/banner.png" alt="RideOps Analytics banner" width="85%">
-</p>
-
 **Prototype screens**
 
-<p align="center">
-  <img src="dashboard/screenshots/overview.png" alt="Overview tab" width="32%">
-  <img src="dashboard/screenshots/forecast.png" alt="Forecast tab" width="32%">
-  <img src="dashboard/screenshots/equity.png" alt="Equity tab" width="32%">
-</p>
+<table align="center">
+<tr>
+<td align="center" width="33%">
+  <img src="dashboard/screenshots/overview.png" alt="Overview tab" width="100%"><br>
+  <sub><b>Overview</b> — KPI tiles, automatic anomaly alerts, and revenue/cancellation trends at a glance</sub>
+</td>
+<td align="center" width="33%">
+  <img src="dashboard/screenshots/forecast.png" alt="Forecast tab" width="100%"><br>
+  <sub><b>Forecast</b> — 14-day demand projection with an ~80% prediction band</sub>
+</td>
+<td align="center" width="33%">
+  <img src="dashboard/screenshots/equity.png" alt="Equity tab" width="100%"><br>
+  <sub><b>Equity</b> — driver-revenue fairness via a Lorenz curve and Gini coefficient</sub>
+</td>
+</tr>
+</table>
 
 | Tab | Preview |
 |---|---|
