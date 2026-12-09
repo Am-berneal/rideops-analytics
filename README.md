@@ -25,6 +25,20 @@ to decision-ready product.
 
 ---
 
+## Contents
+
+1. [What this is](#what-this-is)
+2. [Business questions answered](#business-questions-answered)
+3. [Dashboard features](#dashboard-features)
+4. [Screenshots](#screenshots)
+5. [Tech stack](#tech-stack)
+6. [Project structure](#project-structure)
+7. [Reproducing it locally](#reproducing-it-locally)
+8. [Running it with Docker](#running-it-with-docker)
+9. [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
+10. [Data notes & limitations](#data-notes--limitations)
+11. [Suggested GitHub repo](#suggested-github-repo)
+
 ## What this is
 
 A fictional ride-hailing operator ("RideOps") wants to understand where
@@ -68,6 +82,28 @@ detection, a what-if simulator, a natural-language query box, driver equity
 analysis, and a forecast — each clearly labeled with its method and
 limitations (see the Methodology tab / `scripts/generate_data.py` docstring
 notes below).
+
+## Screenshots
+
+<p align="center">
+  <img src="dashboard/banner.png" alt="RideOps Analytics banner" width="85%">
+</p>
+
+| Tab | Preview |
+|---|---|
+| **Overview** | KPI tiles, anomaly alerts, revenue & cancellation charts — see it live at [`webapp/src/pages/Overview.jsx`](webapp/src/pages/Overview.jsx) |
+| **Equity** | Lorenz curve + Gini coefficient — [`webapp/src/pages/Equity.jsx`](webapp/src/pages/Equity.jsx) |
+| **Heatmap** | City × day × hour demand grid — [`webapp/src/pages/Heatmap.jsx`](webapp/src/pages/Heatmap.jsx) |
+| **Forecast** | 14-day demand projection with a prediction band — [`webapp/src/pages/Forecast.jsx`](webapp/src/pages/Forecast.jsx) |
+| **Driver** | Per-driver deep dive — [`webapp/src/pages/Driver.jsx`](webapp/src/pages/Driver.jsx) |
+| **Riders** | New-vs-repeat segmentation — [`webapp/src/pages/Riders.jsx`](webapp/src/pages/Riders.jsx) |
+
+> Live, click-through screenshots of each tab aren't checked into this repo
+> yet — run the app locally (`cd webapp && npm install && npm run dev`, see
+> [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
+> below) and it's one copy-paste away: drop your own PNGs into
+> `dashboard/screenshots/` and swap the table above to reference them, e.g.
+> `![Overview tab](dashboard/screenshots/overview.png)`.
 
 ## Tech stack
 
