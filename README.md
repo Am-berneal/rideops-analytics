@@ -25,7 +25,7 @@ to decision-ready product.
 
 ---
 
-## Contents
+## ✦ Contents
 
 1. [RideOps in 30 seconds](#rideops-in-30-seconds)
 2. [What this is](#what-this-is)
@@ -40,7 +40,7 @@ to decision-ready product.
 11. [Data notes & limitations](#data-notes--limitations)
 12. [Suggested GitHub repo](#suggested-github-repo)
 
-## RideOps in 30 seconds
+## ✦ RideOps in 30 seconds
 
 Raw ride-hailing exports are never clean, and a chart alone rarely tells
 anyone what to *do*. RideOps Analytics turns one into the other, end to end:
@@ -57,7 +57,7 @@ anyone what to *do*. RideOps Analytics turns one into the other, end to end:
 > does not represent any real company, city, or driver — see
 > [Data notes & limitations](#data-notes--limitations).
 
-## What this is
+## ✦ What this is
 
 A fictional ride-hailing operator ("RideOps") wants to understand where
 revenue comes from, where it's leaking, and where the business should act
@@ -70,7 +70,7 @@ analyst / analytics engineer actually owns: synthetic data generation →
 data cleaning/QA → SQL analysis → an interactive, explainable front end —
 not just a chart at the end.
 
-## Business questions answered
+## ✦ Business questions answered
 
 1. Which cities generate the most revenue, and at what average fare?
 2. When do cancellation rates spike, and why (peak-hour driver-availability
@@ -80,7 +80,7 @@ not just a chart at the end.
 5. How does demand and completion rate vary by day of week?
 6. Where are rides going unassigned (data-quality / ops-gap flag)?
 
-## Dashboard features
+## ✦ Dashboard features
 
 The dashboard is organized into 8 tabs:
 
@@ -101,7 +101,7 @@ analysis, and a forecast — each clearly labeled with its method and
 limitations (see the Methodology tab / `scripts/generate_data.py` docstring
 notes below).
 
-## Screenshots
+## ✦ Screenshots
 
 <p align="center">
   <img src="dashboard/banner.png" alt="RideOps Analytics banner" width="85%">
@@ -123,7 +123,7 @@ notes below).
 > `dashboard/screenshots/` and swap the table above to reference them, e.g.
 > `![Overview tab](dashboard/screenshots/overview.png)`.
 
-## Tech stack
+## ✦ Tech stack
 
 - **Python** (pandas, numpy) — synthetic data generation, cleaning, feature
   engineering, forecasting (`numpy.polyfit`), Gini/Lorenz computation
@@ -136,7 +136,7 @@ notes below).
 - Color system, typography, and motion spec designed in **Google Stitch**
   (see `dashboard/design_system.md`)
 
-## Project structure
+## ✦ Project structure
 
 ```
 rideops/
@@ -178,7 +178,7 @@ docker-compose.yml             # webapp service (localhost:8080) + one-shot pipe
 Dockerfile.pipeline            # regenerates data/ via the Python pipeline, in a container
 ```
 
-## Reproducing it locally
+## ✦ Reproducing it locally
 
 ```bash
 cd scripts
@@ -188,7 +188,7 @@ python3 build_db.py           # -> ../data/rideops.db, ../data/query_results.jso
 python3 build_new_datasets.py # -> ../data/dash2/*.json
 ```
 
-## Running it with Docker
+## ✦ Running it with Docker
 
 No local Node or Python install needed — just Docker.
 
@@ -238,7 +238,7 @@ The `public/data/` folder holds copies of `data/dash/*.json` and
 `data/dash2/*.json`; if you regenerate those with the Python pipeline above,
 re-copy them into `webapp/public/data/` to refresh the webapp too.
 
-## Data notes & limitations
+## ✦ Data notes & limitations
 
 - All data is **synthetic**, generated to mimic realistic ride-hailing
   patterns (gamma-distributed trip distances, peak-hour demand and
@@ -252,7 +252,7 @@ re-copy them into `webapp/public/data/` to refresh the webapp too.
 - Driver-level views are limited to the top 15 drivers by revenue, for
   dashboard performance and readability.
 
-## Suggested GitHub repo
+## ✦ Suggested GitHub repo
 
 - **Name:** `rideops-analytics`
 - **Description:** End-to-end ride-hailing analytics: synthetic data generation, a cleaning + SQL pipeline, and an interactive dashboard with anomaly detection, a what-if simulator, demand forecasting, and driver/rider deep-dives.
