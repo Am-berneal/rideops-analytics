@@ -7,12 +7,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/quick_start-npm%20run%20dev-555555" alt="quick start">
-  <img src="https://img.shields.io/badge/pipeline-Python%20%7C%20pandas%20%7C%20SQLite-306998" alt="pipeline">
-  <img src="https://img.shields.io/badge/webapp-React%2018%20%7C%20Vite%20%7C%20Recharts-61DAFB" alt="webapp stack">
-  <img src="https://img.shields.io/badge/docker-ready-2496ED" alt="docker ready">
-  <img src="https://img.shields.io/badge/tabs-9%20pages-7C3AED" alt="9 pages">
-  <img src="https://img.shields.io/badge/license-MIT-059669" alt="license MIT">
+  <img src="https://img.shields.io/badge/quick_start-npm%20run%20dev-0D9488" alt="quick start">
+  <img src="https://img.shields.io/badge/pipeline-Python%20%7C%20pandas%20%7C%20SQLite-D97706" alt="pipeline">
+  <img src="https://img.shields.io/badge/webapp-React%2018%20%7C%20Vite%20%7C%20Recharts-7C3AED" alt="webapp stack">
+  <img src="https://img.shields.io/badge/docker-ready-059669" alt="docker ready">
+  <img src="https://img.shields.io/badge/tabs-9%20pages-DB2777" alt="9 pages">
+  <img src="https://img.shields.io/badge/license-MIT-1E3A8A" alt="license MIT">
 </p>
 
 An end-to-end ride-hailing analytics project: a messy synthetic dataset, a
@@ -27,17 +27,35 @@ to decision-ready product.
 
 ## Contents
 
-1. [What this is](#what-this-is)
-2. [Business questions answered](#business-questions-answered)
-3. [Dashboard features](#dashboard-features)
-4. [Screenshots](#screenshots)
-5. [Tech stack](#tech-stack)
-6. [Project structure](#project-structure)
-7. [Reproducing it locally](#reproducing-it-locally)
-8. [Running it with Docker](#running-it-with-docker)
-9. [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
-10. [Data notes & limitations](#data-notes--limitations)
-11. [Suggested GitHub repo](#suggested-github-repo)
+1. [RideOps in 30 seconds](#rideops-in-30-seconds)
+2. [What this is](#what-this-is)
+3. [Business questions answered](#business-questions-answered)
+4. [Dashboard features](#dashboard-features)
+5. [Screenshots](#screenshots)
+6. [Tech stack](#tech-stack)
+7. [Project structure](#project-structure)
+8. [Reproducing it locally](#reproducing-it-locally)
+9. [Running it with Docker](#running-it-with-docker)
+10. [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
+11. [Data notes & limitations](#data-notes--limitations)
+12. [Suggested GitHub repo](#suggested-github-repo)
+
+## RideOps in 30 seconds
+
+Raw ride-hailing exports are never clean, and a chart alone rarely tells
+anyone what to *do*. RideOps Analytics turns one into the other, end to end:
+
+| | |
+|---|---|
+| 🧹 &nbsp;**Messy data comes in** | Raw synthetic exports arrive duplicated, inconsistently cased, and missing fields — on purpose, to mirror a real production export. |
+| ⚙️ &nbsp;**A reproducible pipeline cleans it** | Python scripts dedupe, standardize, and engineer features, then load everything into SQLite. |
+| ❓ &nbsp;**Six business questions get answered** | SQL directly answers revenue by city, cancellation spikes, top drivers, vehicle mix, weekly demand, and unassigned rides. |
+| 💡 &nbsp;**Every chart explains itself** | Computed, data-driven insight callouts turn a chart into a plain-language takeaway — not just a number to interpret alone. |
+| 🐳 &nbsp;**Anyone can run it** | A Dockerized pipeline + a standalone React webapp mean the whole project reproduces with one command, no manual setup. |
+
+> This project simulates a ride-hailing business for portfolio purposes. It
+> does not represent any real company, city, or driver — see
+> [Data notes & limitations](#data-notes--limitations).
 
 ## What this is
 
