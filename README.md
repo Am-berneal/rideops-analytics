@@ -28,17 +28,18 @@ to decision-ready product.
 
 1. [RideOps in 30 seconds](#rideops-in-30-seconds)
 2. [What this is](#what-this-is)
-3. [Business questions answered](#business-questions-answered)
-4. [Dashboard features](#dashboard-features)
-5. [Screenshots](#screenshots)
-6. [Tech stack](#tech-stack)
-7. [Project structure](#project-structure)
-8. [How it works](#how-it-works)
-9. [Reproducing it locally](#reproducing-it-locally)
-10. [Running it with Docker](#running-it-with-docker)
-11. [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
-12. [Data notes and limitations](#data-notes-and-limitations)
-13. [Suggested GitHub repo](#suggested-github-repo)
+3. [Real-world relevance](#real-world-relevance)
+4. [Business questions answered](#business-questions-answered)
+5. [Dashboard features](#dashboard-features)
+6. [Screenshots](#screenshots)
+7. [Tech stack](#tech-stack)
+8. [Project structure](#project-structure)
+9. [How it works](#how-it-works)
+10. [Reproducing it locally](#reproducing-it-locally)
+11. [Running it with Docker](#running-it-with-docker)
+12. [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
+13. [Data notes and limitations](#data-notes-and-limitations)
+14. [Suggested GitHub repo](#suggested-github-repo)
 
 ## ✦ RideOps in 30 seconds
 
@@ -69,6 +70,45 @@ It's built as a portfolio piece to demonstrate the full pipeline a data
 analyst / analytics engineer actually owns: synthetic data generation →
 data cleaning/QA → SQL analysis → an interactive, explainable front end —
 not just a chart at the end.
+
+## ✦ Real-world relevance
+
+**The problem this solves**
+
+Every ride-hailing operator — Uber, Ola, Lyft, Rapido — runs on this exact
+loop: trip and payment data lands messy across app backends, payment
+gateways, and driver apps, and an analytics team has to clean it, answer a
+recurring set of business questions, and hand ops/finance a dashboard that
+says what to *do*, not just what happened. This project reproduces that
+whole loop end to end, rather than stopping at "here's a chart" like most
+portfolio projects do.
+
+Each business question and dashboard tab mirrors something a real
+ride-hailing analytics team is actually asked:
+
+| In this project | The real-world decision it feeds |
+|---|---|
+| Revenue by city | Where to focus expansion or marketing spend |
+| Cancellation spikes by hour | Where driver supply is failing to meet demand |
+| Top drivers by revenue | Who to retain, reward, or study for best practice |
+| Vehicle-type mix | Fare-tier and fleet-mix strategy |
+| Demand by day of week | Staffing and driver-incentive scheduling |
+| Unassigned rides | A direct data-quality / ops-gap signal |
+| Driver equity (Gini/Lorenz) | The gig-economy fairness questions both platforms and regulators ask |
+| 14-day demand forecast | The input every supply-positioning and pricing decision needs |
+
+**What's grounded in reality vs. simulated**
+
+| Grounded in how real ops teams work | Simulated for this project |
+|---|---|
+| The shape of the problem — messy exports, the six business questions, the dashboard structure — modeled on how ride-hailing analytics teams actually operate | The underlying rows: every city, driver, trip, and fare is synthetic |
+| Realistic statistical patterns — peak-hour demand, cancellation bias, gamma-distributed trip distances | No real company, city, or driver is represented, named, or implied |
+| The data-quality problems themselves (duplicate rows, inconsistent casing, missing fields, unassigned drivers) — deliberately injected to mirror a real production export | The forecast is a simple linear-trend + residual band, not a trained ML model — stated explicitly on the Methodology tab |
+| The analysis methods — SQL aggregation, Gini/Lorenz equity analysis, trend forecasting — are the same ones used in production analytics | — |
+
+The takeaway for anyone reviewing this as a portfolio project: it's the
+**workflow** being evaluated, not the dataset — the same pipeline here would
+run unchanged against a real operator's actual export.
 
 ## ✦ Business questions answered
 
