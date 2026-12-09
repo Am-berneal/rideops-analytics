@@ -115,13 +115,121 @@ run unchanged against a real operator's actual export.
 
 ## ✦ Business questions answered
 
-1. Which cities generate the most revenue, and at what average fare?
-2. When do cancellation rates spike, and why (peak-hour driver-availability
-   gap)?
-3. Who are the top-performing drivers by completed rides and revenue?
-4. What's the vehicle-type mix, and how does it affect average fare?
-5. How does demand and completion rate vary by day of week?
-6. Where are rides going unassigned (data-quality / ops-gap flag)?
+Six core business questions, answered directly in SQL
+(`sql/business_questions.sql`) against the generated dataset. Click any
+question to expand the answer — these are real, computed results from this
+project's own data, not illustrative placeholders.
+
+<details>
+<summary><b>❓ Q1. Which cities generate the most revenue, and at what average fare?</b></summary>
+<br>
+
+**Mumbai leads**, generating ₹94,156 across 1,007 completed rides (avg fare
+₹93.50) — but revenue is spread fairly evenly across all five cities, with
+Hyderabad, Pune, and Bengaluru each within ~2–6% of the top.
+
+| City | Completed rides | Total revenue | Avg fare |
+|---|---|---|---|
+| 🥇 Mumbai | 1,007 | ₹94,156 | ₹93.50 |
+| 🥈 Hyderabad | 985 | ₹92,113 | ₹93.52 |
+| 🥉 Pune | 977 | ₹90,518 | ₹92.65 |
+| Bengaluru | 952 | ₹88,664 | ₹93.13 |
+| Delhi | 923 | ₹84,612 | ₹91.67 |
+
+</details>
+
+<details>
+<summary><b>❓ Q2. When do cancellation rates spike, and why?</b></summary>
+<br>
+
+Cancellations spike during the **evening rush (17:00–19:00)**, peaking at
+**24.2% at 6 PM**, and again overnight around **1 AM (23.2%)** — both windows
+where ride requests surge faster than available drivers, the classic
+peak-hour driver-availability gap. The calmest window is **10–11 AM**, where
+cancellation rates drop to ~10%.
+
+| Hour | Requests | Cancel rate | |
+|---|---|---|---|
+| 18:00 | 546 | **24.2%** | 🔴 peak |
+| 19:00 | 502 | 22.9% | 🔴 |
+| 17:00 | 543 | 22.5% | 🔴 |
+| 01:00 | 181 | 23.2% | 🟠 overnight |
+| 10:00 | 152 | 9.9% | 🟢 calmest |
+
+</details>
+
+<details>
+<summary><b>❓ Q3. Who are the top-performing drivers by completed rides and revenue?</b></summary>
+<br>
+
+**DRV0198** tops the leaderboard with 28 completed rides and ₹3,412.53 in
+revenue. The top 10 drivers cluster tightly between ₹2,700–₹3,400 in
+revenue, with per-ride fares ranging ₹107–₹129, suggesting the gap between
+top earners is driven more by ride volume than fare premiums.
+
+| Rank | Driver | Rides | Revenue | Avg fare/ride |
+|---|---|---|---|---|
+| 1 | DRV0198 | 28 | ₹3,412.53 | ₹121.88 |
+| 2 | DRV0150 | 27 | ₹3,148.45 | ₹116.61 |
+| 3 | DRV0203 | 27 | ₹3,038.10 | ₹112.52 |
+
+</details>
+
+<details>
+<summary><b>❓ Q4. What's the vehicle-type mix, and how does it affect average fare?</b></summary>
+<br>
+
+**Mini** is the most-used vehicle type (24.9% of rides), but fare scales
+clearly with vehicle class: **SUV** commands the highest average fare
+(₹158.62) despite being only 9.4% of rides, while **Bike** is the cheapest
+and most occasional option (₹45.39 avg, 8.1% of rides).
+
+| Vehicle type | Share of rides | Avg fare |
+|---|---|---|
+| 🚗 Mini | 24.9% | ₹81.85 |
+| 🚙 Sedan | 22.1% | ₹117.93 |
+| 🛺 Auto | 16.2% | ₹61.36 |
+| 🚐 SUV | 9.4% | ₹158.62 |
+| 🏍️ Bike | 8.1% | ₹45.39 |
+
+</details>
+
+<details>
+<summary><b>❓ Q5. How does demand and completion rate vary by day of week?</b></summary>
+<br>
+
+**Wednesday and Tuesday** see the highest ride *volume* (~1,000+ requests
+each), but **weekends complete a higher share** of what's requested —
+Saturday's completion rate (82.6%) beats every weekday. In other words,
+demand peaks mid-week, but reliability peaks on weekends.
+
+| Day | Total rides | Completion rate |
+|---|---|---|
+| Wednesday | 1,027 | 79.4% |
+| Tuesday | 1,010 | 79.6% |
+| Saturday | 824 | **82.6%** |
+| Sunday | 805 | 81.0% |
+
+</details>
+
+<details>
+<summary><b>❓ Q6. Where are rides going unassigned (data-quality / ops-gap flag)?</b></summary>
+<br>
+
+Unassigned rides are rare across the board (3–8 per city) but **concentrated
+in Mumbai** — the highest-volume city also has the most unassigned rides (8),
+consistent with driver supply lagging the busiest market rather than a
+random data-entry issue.
+
+| City | Unassigned rides |
+|---|---|
+| Mumbai | 8 |
+| Delhi | 5 |
+| Bengaluru | 5 |
+| Pune | 4 |
+| Hyderabad | 3 |
+
+</details>
 
 ## ✦ Dashboard features
 
