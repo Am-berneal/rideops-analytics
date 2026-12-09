@@ -6,6 +6,15 @@
   <em>Clean the mess, in your own pipeline.</em>  ·  <em>Spot it, in one glance.</em>  ·  <em>Explained for you, in plain language.</em>
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/quick_start-npm%20run%20dev-555555" alt="quick start">
+  <img src="https://img.shields.io/badge/pipeline-Python%20%7C%20pandas%20%7C%20SQLite-306998" alt="pipeline">
+  <img src="https://img.shields.io/badge/webapp-React%2018%20%7C%20Vite%20%7C%20Recharts-61DAFB" alt="webapp stack">
+  <img src="https://img.shields.io/badge/docker-ready-2496ED" alt="docker ready">
+  <img src="https://img.shields.io/badge/tabs-9%20pages-7C3AED" alt="9 pages">
+  <img src="https://img.shields.io/badge/license-MIT-059669" alt="license MIT">
+</p>
+
 An end-to-end ride-hailing analytics project: a messy synthetic dataset, a
 reproducible cleaning + SQL pipeline, and a live, interactive 8-tab analytics
 dashboard — built to showcase a full data-analyst workflow from raw export
