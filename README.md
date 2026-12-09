@@ -35,11 +35,12 @@ to decision-ready product.
 7. [Tech stack](#tech-stack)
 8. [Project structure](#project-structure)
 9. [How it works](#how-it-works)
-10. [Reproducing it locally](#reproducing-it-locally)
-11. [Running it with Docker](#running-it-with-docker)
-12. [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
-13. [Data notes and limitations](#data-notes-and-limitations)
-14. [Suggested GitHub repo](#suggested-github-repo)
+10. [Requirements](#requirements)
+11. [Reproducing it locally](#reproducing-it-locally)
+12. [Running it with Docker](#running-it-with-docker)
+13. [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
+14. [Data notes and limitations](#data-notes-and-limitations)
+15. [Suggested GitHub repo](#suggested-github-repo)
 
 ## ✦ RideOps in 30 seconds
 
@@ -190,38 +191,29 @@ system easy to reason about and trivially reproducible.
   <img src="dashboard/architecture.svg" alt="RideOps Analytics architecture diagram" width="100%">
 </p>
 
-**Pipeline stages**
+**Pipeline stages — and what each one looks like at a real company**
 
-1. **Generation** (`scripts/generate_data.py`) — produces a synthetic,
-   intentionally messy raw export (`data/raw_rides.csv`) using a seeded NumPy
-   generator, so trip volumes, cancellation bias, and peak-hour demand follow
-   realistic distributions while remaining fully reproducible run to run.
-2. **Cleaning** (`scripts/clean_data.py`) — deduplicates records, normalizes
-   categorical fields (city casing, vehicle type), imputes or flags missing
-   values, and engineers the derived columns the downstream queries depend on.
-3. **Modeling & query** (`scripts/build_db.py`) — loads the cleaned dataset
-   into a local SQLite database and executes the project's six business
-   questions (`sql/business_questions.sql`) directly in SQL, writing the
-   results to `data/query_results.json`.
-4. **Shaping for the UI** (`scripts/build_new_datasets.py`) — transforms the
-   query results and underlying tables into the specific JSON contracts each
-   dashboard tab consumes (`data/dash/` for the original dashboard,
-   `data/dash2/` for the driver/heatmap/forecast/rider views).
+| # | Stage | Script | What it does | Real-world scenario |
+|---|---|---|---|---|
+| 1️⃣ | **Generation** | `scripts/generate_data.py` | Produces a synthetic, intentionally messy raw export using a seeded NumPy generator — realistic trip volumes, cancellation bias, and peak-hour demand, fully reproducible run to run | The nightly dump an ops team pulls straight from the production rides database — duplicated webhook retries, inconsistent city casing from two different mobile app versions, fields missing from dropped connections |
+| 2️⃣ | **Cleaning** | `scripts/clean_data.py` | Deduplicates records, normalizes categorical fields, imputes or flags missing values, engineers the derived columns downstream queries need | The ETL job a data engineer runs every morning before any BI tool is allowed to touch the data — unglamorous, but everything downstream depends on it |
+| 3️⃣ | **Modeling & query** | `scripts/build_db.py` | Loads the cleaned dataset into SQLite and runs the project's six business questions directly in SQL | A nightly batch job populating a BI semantic layer or data mart — the same SQL an analyst would run against Postgres/Snowflake/BigQuery |
+| 4️⃣ | **Shaping for the UI** | `scripts/build_new_datasets.py` | Transforms query results into the exact JSON contract each dashboard tab consumes | The internal "API layer" a BI team builds so the dashboard never queries raw tables directly — swap this for a real API and the front end doesn't change |
 
 **Front ends**
 
 Both front ends are presentation-only: they fetch the generated JSON and
 render it, with no business logic duplicated between them.
 
-- `dashboard/index.html` is the original, reference implementation, built
-  against Claude's Dashboard artifact runtime (document-store-backed,
-  `dash.*` API) and rendered with D3.js. It is included as source/design
-  reference and is not intended to be opened as a standalone file.
-- `webapp/` is a self-contained React + Vite + Recharts rebuild of the same
-  nine tabs, with no claude.ai dependency. It runs with `npm run dev` for
-  local development, or is built and served from an nginx container via
-  Docker (see below) — either path reads the identical JSON files the
-  reference dashboard uses, so the two stay in lockstep by construction.
+| Front end | Built with | Role | Real-world parallel |
+|---|---|---|---|
+| 🖌️ `dashboard/index.html` | D3.js, Claude's Dashboard artifact runtime | Original, reference implementation — source/design reference, not meant to be opened standalone | A hand-rolled internal tool, common before a team standardizes on a BI vendor |
+| ⚛️ `webapp/` | React + Vite + Recharts | Self-contained rebuild of the same nine tabs, no claude.ai dependency | The "productionized" version once a prototype dashboard outgrows its first draft and needs to run anywhere |
+
+`webapp/` runs with `npm run dev` for local development, or is built and
+served from an nginx container via Docker (see below) — either path reads
+the identical JSON files the reference dashboard uses, so the two stay in
+lockstep by construction.
 
 ## ✦ Tech stack
 
@@ -301,6 +293,19 @@ rideops/
 docker-compose.yml             # webapp service (localhost:8080) + one-shot pipeline service
 Dockerfile.pipeline            # regenerates data/ via the Python pipeline, in a container
 ```
+
+## ✦ Requirements
+
+| Requirement | | Needed for | Real-world parallel |
+|---|---|---|---|
+| ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white) | 🐍 | Running the generation/cleaning/forecasting pipeline | The same Python stack most analytics/ML teams run their nightly batch jobs on |
+| ![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=nodedotjs&logoColor=white) | 🟢 | Building and running the React webapp | Standard front-end tooling behind any internal ops dashboard |
+| ![SQLite](https://img.shields.io/badge/SQLite-bundled-003B57?logo=sqlite&logoColor=white) | 🗄️ | Running the business-question SQL — ships with Python, no server to install | A lightweight local/staging database before a query gets promoted to Postgres/Snowflake |
+| ![Docker](https://img.shields.io/badge/Docker-optional-2496ED?logo=docker&logoColor=white) | 🐳 | Running the whole project with zero local setup | How most teams ship a reproducible analytics stack to a new teammate's laptop on day one |
+| 💾 | — | ~50 MB free disk for the generated dataset; no GPU required | — |
+
+> Pick one path: install Python + Node locally (below), or skip both and use
+> [Docker](#running-it-with-docker) instead.
 
 ## ✦ Reproducing it locally
 
