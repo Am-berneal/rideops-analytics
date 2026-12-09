@@ -1,0 +1,340 @@
+{
+  "Q1": [
+    {
+      "city": "Mumbai",
+      "completed_rides": 1007,
+      "total_revenue": 94156.47,
+      "avg_fare": 93.5
+    },
+    {
+      "city": "Hyderabad",
+      "completed_rides": 985,
+      "total_revenue": 92113.47,
+      "avg_fare": 93.52
+    },
+    {
+      "city": "Pune",
+      "completed_rides": 977,
+      "total_revenue": 90518.27,
+      "avg_fare": 92.65
+    },
+    {
+      "city": "Bengaluru",
+      "completed_rides": 952,
+      "total_revenue": 88663.74,
+      "avg_fare": 93.13
+    },
+    {
+      "city": "Delhi",
+      "completed_rides": 923,
+      "total_revenue": 84611.61,
+      "avg_fare": 91.67
+    }
+  ],
+  "Q2": [
+    {
+      "hour": 0,
+      "total_requests": 189,
+      "cancellations": 36,
+      "cancel_rate_pct": 19.0
+    },
+    {
+      "hour": 1,
+      "total_requests": 181,
+      "cancellations": 42,
+      "cancel_rate_pct": 23.2
+    },
+    {
+      "hour": 2,
+      "total_requests": 156,
+      "cancellations": 29,
+      "cancel_rate_pct": 18.6
+    },
+    {
+      "hour": 3,
+      "total_requests": 152,
+      "cancellations": 19,
+      "cancel_rate_pct": 12.5
+    },
+    {
+      "hour": 4,
+      "total_requests": 154,
+      "cancellations": 17,
+      "cancel_rate_pct": 11.0
+    },
+    {
+      "hour": 5,
+      "total_requests": 162,
+      "cancellations": 20,
+      "cancel_rate_pct": 12.3
+    },
+    {
+      "hour": 6,
+      "total_requests": 142,
+      "cancellations": 20,
+      "cancel_rate_pct": 14.1
+    },
+    {
+      "hour": 7,
+      "total_requests": 428,
+      "cancellations": 52,
+      "cancel_rate_pct": 12.1
+    },
+    {
+      "hour": 8,
+      "total_requests": 417,
+      "cancellations": 56,
+      "cancel_rate_pct": 13.4
+    },
+    {
+      "hour": 9,
+      "total_requests": 423,
+      "cancellations": 51,
+      "cancel_rate_pct": 12.1
+    },
+    {
+      "hour": 10,
+      "total_requests": 152,
+      "cancellations": 15,
+      "cancel_rate_pct": 9.9
+    },
+    {
+      "hour": 11,
+      "total_requests": 141,
+      "cancellations": 15,
+      "cancel_rate_pct": 10.6
+    },
+    {
+      "hour": 12,
+      "total_requests": 144,
+      "cancellations": 30,
+      "cancel_rate_pct": 20.8
+    },
+    {
+      "hour": 13,
+      "total_requests": 153,
+      "cancellations": 17,
+      "cancel_rate_pct": 11.1
+    },
+    {
+      "hour": 14,
+      "total_requests": 143,
+      "cancellations": 30,
+      "cancel_rate_pct": 21.0
+    },
+    {
+      "hour": 15,
+      "total_requests": 140,
+      "cancellations": 18,
+      "cancel_rate_pct": 12.9
+    },
+    {
+      "hour": 16,
+      "total_requests": 142,
+      "cancellations": 18,
+      "cancel_rate_pct": 12.7
+    },
+    {
+      "hour": 17,
+      "total_requests": 543,
+      "cancellations": 122,
+      "cancel_rate_pct": 22.5
+    },
+    {
+      "hour": 18,
+      "total_requests": 546,
+      "cancellations": 132,
+      "cancel_rate_pct": 24.2
+    },
+    {
+      "hour": 19,
+      "total_requests": 502,
+      "cancellations": 115,
+      "cancel_rate_pct": 22.9
+    },
+    {
+      "hour": 20,
+      "total_requests": 498,
+      "cancellations": 92,
+      "cancel_rate_pct": 18.5
+    },
+    {
+      "hour": 21,
+      "total_requests": 143,
+      "cancellations": 26,
+      "cancel_rate_pct": 18.2
+    },
+    {
+      "hour": 22,
+      "total_requests": 162,
+      "cancellations": 18,
+      "cancel_rate_pct": 11.1
+    },
+    {
+      "hour": 23,
+      "total_requests": 187,
+      "cancellations": 42,
+      "cancel_rate_pct": 22.5
+    }
+  ],
+  "Q3": [
+    {
+      "driver_id": "DRV0198",
+      "completed_rides": 28,
+      "revenue_generated": 3412.53,
+      "avg_fare_per_ride": 121.88
+    },
+    {
+      "driver_id": "DRV0150",
+      "completed_rides": 27,
+      "revenue_generated": 3148.45,
+      "avg_fare_per_ride": 116.61
+    },
+    {
+      "driver_id": "DRV0203",
+      "completed_rides": 27,
+      "revenue_generated": 3038.1,
+      "avg_fare_per_ride": 112.52
+    },
+    {
+      "driver_id": "DRV0025",
+      "completed_rides": 26,
+      "revenue_generated": 2997.44,
+      "avg_fare_per_ride": 115.29
+    },
+    {
+      "driver_id": "DRV0248",
+      "completed_rides": 23,
+      "revenue_generated": 2965.45,
+      "avg_fare_per_ride": 128.93
+    },
+    {
+      "driver_id": "DRV0049",
+      "completed_rides": 25,
+      "revenue_generated": 2878.15,
+      "avg_fare_per_ride": 115.13
+    },
+    {
+      "driver_id": "DRV0019",
+      "completed_rides": 25,
+      "revenue_generated": 2876.55,
+      "avg_fare_per_ride": 115.06
+    },
+    {
+      "driver_id": "DRV0104",
+      "completed_rides": 26,
+      "revenue_generated": 2803.51,
+      "avg_fare_per_ride": 107.83
+    },
+    {
+      "driver_id": "DRV0165",
+      "completed_rides": 25,
+      "revenue_generated": 2760.77,
+      "avg_fare_per_ride": 110.43
+    },
+    {
+      "driver_id": "DRV0148",
+      "completed_rides": 22,
+      "revenue_generated": 2702.84,
+      "avg_fare_per_ride": 122.86
+    }
+  ],
+  "Q4": [
+    {
+      "vehicle_type": "Mini",
+      "total_rides": 1492,
+      "pct_of_total": 24.9,
+      "avg_fare": 81.85
+    },
+    {
+      "vehicle_type": "Sedan",
+      "total_rides": 1324,
+      "pct_of_total": 22.1,
+      "avg_fare": 117.93
+    },
+    {
+      "vehicle_type": "Auto",
+      "total_rides": 974,
+      "pct_of_total": 16.2,
+      "avg_fare": 61.36
+    },
+    {
+      "vehicle_type": "SUV",
+      "total_rides": 567,
+      "pct_of_total": 9.4,
+      "avg_fare": 158.62
+    },
+    {
+      "vehicle_type": "Bike",
+      "total_rides": 487,
+      "pct_of_total": 8.1,
+      "avg_fare": 45.39
+    }
+  ],
+  "Q5": [
+    {
+      "day_of_week": "Wednesday",
+      "total_rides": 1027,
+      "completed": 815,
+      "completion_rate_pct": 79.4
+    },
+    {
+      "day_of_week": "Tuesday",
+      "total_rides": 1010,
+      "completed": 804,
+      "completion_rate_pct": 79.6
+    },
+    {
+      "day_of_week": "Saturday",
+      "total_rides": 824,
+      "completed": 681,
+      "completion_rate_pct": 82.6
+    },
+    {
+      "day_of_week": "Sunday",
+      "total_rides": 805,
+      "completed": 652,
+      "completion_rate_pct": 81.0
+    },
+    {
+      "day_of_week": "Thursday",
+      "total_rides": 794,
+      "completed": 647,
+      "completion_rate_pct": 81.5
+    },
+    {
+      "day_of_week": "Friday",
+      "total_rides": 775,
+      "completed": 637,
+      "completion_rate_pct": 82.2
+    },
+    {
+      "day_of_week": "Monday",
+      "total_rides": 765,
+      "completed": 608,
+      "completion_rate_pct": 79.5
+    }
+  ],
+  "Q6": [
+    {
+      "city": "Mumbai",
+      "unassigned_rides": 8
+    },
+    {
+      "city": "Delhi",
+      "unassigned_rides": 5
+    },
+    {
+      "city": "Bengaluru",
+      "unassigned_rides": 5
+    },
+    {
+      "city": "Pune",
+      "unassigned_rides": 4
+    },
+    {
+      "city": "Hyderabad",
+      "unassigned_rides": 3
+    }
+  ]
+}

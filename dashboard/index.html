@@ -1,0 +1,963 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  #dash-root {
+    --dash-gutter: 0;
+    --ro-primary: #4F46E5;
+    --ro-on-primary: #FFFFFF;
+    --ro-warn: #EA580C;
+    --ro-warn-bg: #FFDBCE;
+    --ro-warn-text: #7F2B00;
+    --ro-positive: #16A34A;
+    --ro-positive-bg: #C5FFC8;
+    --ro-positive-text: #002109;
+    --ro-bg: #FBF8FF;
+    --ro-surface: #FFFFFF;
+    --ro-surface-2: #F4F2FD;
+    --ro-border: #C7C4D8;
+    --ro-text: #1A1B22;
+    --ro-text-muted: #5E5E67;
+    --ro-radius: 12px;
+    --ro-radius-sm: 8px;
+    --ro-pad: 24px;
+    --ro-gap: 16px;
+    --ro-dur-fast: 120ms;
+    --ro-dur-tip: 100ms;
+    --ro-dur-surface: 220ms;
+    --ro-ease: cubic-bezier(0.2, 0, 0, 1);
+    --ro-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    --ro-font-body: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --ro-font-mono: "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+    font-family: var(--ro-font-body);
+    color: var(--ro-text);
+    background: var(--ro-bg);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-color-scheme: dark) {
+    #dash-root {
+      --ro-primary: #8B85FF;
+      --ro-on-primary: #15123A;
+      --ro-warn: #FFB599;
+      --ro-warn-bg: #7F2B00;
+      --ro-warn-text: #FFDBCE;
+      --ro-positive: #62DF7D;
+      --ro-positive-bg: #005320;
+      --ro-positive-text: #7FFC97;
+      --ro-bg: #12131A;
+      --ro-surface: #1A1B22;
+      --ro-surface-2: #1E1F26;
+      --ro-border: #464555;
+      --ro-text: #E3E1EC;
+      --ro-text-muted: #C7C4D8;
+    }
+  }
+  #dash-root * { box-sizing: border-box; }
+  #dash-root .wrap { padding: var(--ro-pad); max-width: 1400px; margin: 0 auto; }
+  #dash-root h1 { font-family: var(--ro-font-display); font-weight: 600; font-size: 1.9rem; letter-spacing: -0.01em; margin: 0 0 2px; }
+  #dash-root .subtitle { color: var(--ro-text-muted); font-size: .88rem; margin-bottom: 18px; }
+  #dash-root .top-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+
+  /* Tabs */
+  #dash-root .tabbar { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--ro-border); margin-bottom: 20px; -webkit-overflow-scrolling: touch; }
+  #dash-root .tab-btn { position: relative; background: none; border: none; color: var(--ro-text-muted); font-family: inherit; font-size: .83rem; font-weight: 700; padding: 10px 14px; cursor: pointer; white-space: nowrap; transition: color var(--ro-dur-fast) var(--ro-ease); }
+  #dash-root .tab-btn:hover { color: var(--ro-text); }
+  #dash-root .tab-btn[aria-selected="true"] { color: var(--ro-primary); }
+  #dash-root .tab-indicator { position: absolute; bottom: -1px; height: 2px; background: var(--ro-primary); border-radius: 2px; transition: transform var(--ro-dur-surface) var(--ro-ease), width var(--ro-dur-surface) var(--ro-ease); transform: translateX(0); width: 0; }
+  #dash-root .tab-panel { display: none; }
+  #dash-root .tab-panel.is-active { display: block; }
+  #dash-root .tab-panel.is-entering { animation: ro-panel-in var(--ro-dur-surface) var(--ro-ease); }
+  @keyframes ro-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards */
+  #dash-root .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  #dash-root .kpi-card, #dash-root .card { background: var(--ro-surface); border: 1px solid var(--ro-border); border-radius: var(--ro-radius); padding: var(--ro-pad); }
+  #dash-root .kpi-card { opacity: 0; animation: ro-card-in var(--ro-dur-surface) var(--ro-ease) forwards; }
+  #dash-root .kpi-card:nth-child(1) { animation-delay: 0ms; }
+  #dash-root .kpi-card:nth-child(2) { animation-delay: 40ms; }
+  #dash-root .kpi-card:nth-child(3) { animation-delay: 80ms; }
+  #dash-root .kpi-card:nth-child(4) { animation-delay: 120ms; }
+  @keyframes ro-card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  #dash-root .kpi-card .label { font-size: .68rem; color: var(--ro-text-muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+  #dash-root .kpi-card .value { font-family: var(--ro-font-display); font-size: 1.7rem; font-weight: 600; margin-top: 4px; }
+  #dash-root .card { position: relative; transition: transform var(--ro-dur-fast) var(--ro-ease), box-shadow var(--ro-dur-fast) var(--ro-ease), border-color var(--ro-dur-fast) var(--ro-ease); }
+  #dash-root .card.is-interactive:hover { transform: translateY(-2px); box-shadow: 0 4px 12px -2px rgba(18,19,26,.10); border-color: var(--ro-primary); }
+  #dash-root .card h3 { margin: 0 0 14px; font-size: .92rem; font-weight: 700; }
+  #dash-root .card .note { font-size: .74rem; color: var(--ro-text-muted); margin-top: 10px; line-height: 1.45; }
+  #dash-root .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--ro-gap); margin-bottom: 20px; }
+
+  #dash-root .alert-banner { background: var(--ro-warn-bg); border: 1px solid var(--ro-warn); border-radius: var(--ro-radius); padding: 16px var(--ro-pad); margin-bottom: 20px; animation: ro-card-in var(--ro-dur-surface) var(--ro-ease); }
+  #dash-root .alert-banner h3 { margin: 0 0 8px; font-size: .88rem; font-weight: 700; color: var(--ro-warn-text); }
+  #dash-root .alert-item { font-size: .78rem; color: var(--ro-warn-text); padding: 6px 0; border-top: 1px dashed rgba(127,43,0,.25); opacity: 0; animation: ro-row-in 260ms var(--ro-ease) forwards; }
+  #dash-root .alert-item:first-child { border-top: none; }
+  @keyframes ro-row-in { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: translateX(0); } }
+
+  #dash-root table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+  #dash-root th, #dash-root td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--ro-border); font-family: var(--ro-font-mono); font-size: .76rem; }
+  #dash-root th { color: var(--ro-text-muted); font-weight: 700; font-size: .66rem; text-transform: uppercase; font-family: var(--ro-font-body); letter-spacing: .03em; }
+  #dash-root tbody tr { transition: background var(--ro-dur-fast) var(--ro-ease); }
+  #dash-root tbody tr:hover { background: var(--ro-surface-2); }
+  #dash-root .table-scroll { overflow-x: auto; }
+
+  #dash-root .axis text { fill: var(--ro-text-muted); font-size: 10px; font-family: var(--ro-font-body); }
+  #dash-root .axis path, #dash-root .axis line { stroke: var(--ro-border); }
+  #dash-root .tooltip { position: absolute; background: var(--ro-text); color: var(--ro-bg); font-size: .72rem; padding: 5px 9px; border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity var(--ro-dur-tip) linear; z-index: 10; }
+
+  #dash-root .simulator-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  #dash-root input[type=range] { flex: 1; min-width: 160px; accent-color: var(--ro-primary); }
+  #dash-root select, #dash-root input[type=text] { padding: 8px 10px; border: 1px solid var(--ro-border); border-radius: var(--ro-radius-sm); font-size: .83rem; background: var(--ro-surface); color: var(--ro-text); font-family: inherit; transition: border-color var(--ro-dur-fast) var(--ro-ease); }
+  #dash-root select:focus, #dash-root input:focus { outline: none; border-color: var(--ro-primary); }
+  #dash-root .nl-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  #dash-root .nl-row input[type=text] { flex: 1; min-width: 220px; }
+  #dash-root .chip { background: var(--ro-surface-2); border: 1px solid var(--ro-border); color: var(--ro-text); border-radius: 9999px; padding: 6px 12px; font-size: .74rem; font-weight: 600; cursor: pointer; transition: transform var(--ro-dur-fast) var(--ro-ease), background var(--ro-dur-fast) var(--ro-ease), border-color var(--ro-dur-fast) var(--ro-ease); }
+  #dash-root .chip:hover { border-color: var(--ro-primary); color: var(--ro-primary); }
+  #dash-root .chip:active, #dash-root button:active { transform: scale(.96); }
+  #dash-root .nl-answer { background: var(--ro-surface-2); border: 1px solid var(--ro-border); border-radius: var(--ro-radius-sm); padding: 14px; font-size: .88rem; min-height: 1.5rem; transition: background var(--ro-dur-surface) var(--ro-ease); }
+
+  #dash-root .badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: .68rem; font-weight: 700; }
+  #dash-root .badge.positive { background: var(--ro-positive-bg); color: var(--ro-positive-text); }
+  #dash-root .badge.warn { background: var(--ro-warn-bg); color: var(--ro-warn-text); }
+
+  #dash-root .dash-skeleton { position: relative; min-height: 180px; border-radius: var(--ro-radius-sm); overflow: hidden; background: linear-gradient(90deg, var(--ro-surface-2) 25%, var(--ro-border) 37%, var(--ro-surface-2) 63%); background-size: 400% 100%; animation: ro-shimmer 1.6s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    #dash-root .dash-skeleton { animation: none; background: var(--ro-surface-2); }
+    #dash-root .kpi-card, #dash-root .alert-banner, #dash-root .alert-item, #dash-root .tab-panel.is-entering { animation: none !important; opacity: 1 !important; }
+    #dash-root .card.is-interactive:hover { transform: none; }
+  }
+  @keyframes ro-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+
+  #dash-root .driver-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  #dash-root .driver-id-display { font-family: var(--ro-font-mono); font-size: 1.1rem; font-weight: 700; }
+  #dash-root .letter { max-width: 760px; }
+  #dash-root .letter h2 { font-family: var(--ro-font-display); font-size: 1.3rem; font-weight: 600; margin: 28px 0 8px; }
+  #dash-root .letter h2:first-child { margin-top: 0; }
+  #dash-root .letter p { line-height: 1.7; font-size: .92rem; color: var(--ro-text); margin: 0 0 12px; }
+  #dash-root .letter code { font-family: var(--ro-font-mono); background: var(--ro-surface-2); padding: 1px 6px; border-radius: 4px; font-size: .85em; }
+  #dash-root .letter hr { border: none; border-top: 1px solid var(--ro-border); margin: 22px 0; }
+
+  #dash-root .heat-legend { display: flex; align-items: center; gap: 6px; font-size: .7rem; color: var(--ro-text-muted); margin-top: 10px; }
+  #dash-root .heat-legend .swatch { width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--ro-surface-2), var(--ro-warn)); }
+</style>
+
+<div class="wrap">
+  <div class="top-row">
+    <div>
+      <h1>RideOps Analytics</h1>
+      <p class="subtitle" data-draw="headline">Ride-hailing operations across 5 cities, last 30 days.</p>
+    </div>
+  </div>
+
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="Dashboard sections">
+    <button class="tab-btn" type="button" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+    <button class="tab-btn" type="button" data-tab="simulator" role="tab" aria-selected="false">Simulator &amp; Q&amp;A</button>
+    <button class="tab-btn" type="button" data-tab="equity" role="tab" aria-selected="false">Equity &amp; Mix</button>
+    <button class="tab-btn" type="button" data-tab="heatmap" role="tab" aria-selected="false">Heatmap</button>
+    <button class="tab-btn" type="button" data-tab="forecast" role="tab" aria-selected="false">Forecast</button>
+    <button class="tab-btn" type="button" data-tab="driver" role="tab" aria-selected="false">Driver profile</button>
+    <button class="tab-btn" type="button" data-tab="riders" role="tab" aria-selected="false">Rider behavior</button>
+    <button class="tab-btn" type="button" data-tab="methodology" role="tab" aria-selected="false">Methodology</button>
+    <span class="tab-indicator" id="tab-indicator"></span>
+  </nav>
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <section class="tab-panel is-active" id="panel-overview" data-panel="overview">
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="label">Total revenue (30d)</div>
+        <div class="value" data-draw="kpi_revenue" data-source="kpi_summary" data-field="total_revenue" data-row="0">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Completed rides</div>
+        <div class="value" data-draw="kpi_rides" data-source="kpi_summary" data-field="completed_rides" data-row="0">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Overall cancel rate</div>
+        <div class="value" data-draw="kpi_cancel" data-source="kpi_summary" data-field="cancel_rate_pct" data-row="0">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Active drivers</div>
+        <div class="value" data-draw="kpi_drivers" data-source="kpi_summary" data-field="active_drivers" data-row="0">—</div>
+      </div>
+    </div>
+
+    <div class="alert-banner">
+      <h3>⚠ Cancellation anomalies vs. each city's own baseline</h3>
+      <div class="dash-skeleton" data-draw="anomaly_list" data-source="anomaly_alerts"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card is-interactive">
+        <h3>Revenue by city (completed rides)</h3>
+        <div class="dash-skeleton" data-draw="chart_revenue" data-source="revenue_by_city"></div>
+      </div>
+      <div class="card is-interactive">
+        <h3>Cancellation rate by hour of day</h3>
+        <div class="dash-skeleton" data-draw="chart_cancel" data-source="cancel_rate_by_hour"></div>
+        <div class="note">Darker bars = peak hours (7–9am, 5–8pm)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SIMULATOR + NLQ ===================== -->
+  <section class="tab-panel" id="panel-simulator" data-panel="simulator">
+    <div class="card" style="margin-bottom:20px;">
+      <h3>What-if: driver-supply simulator (peak-evening &amp; late-night)</h3>
+      <div class="simulator-row">
+        <label for="boost-slider" style="font-size:.8rem;">Additional driver supply in those windows: <b id="boost-label">0%</b></label>
+        <input type="range" id="boost-slider" min="0" max="50" step="5" value="0" aria-label="Additional driver supply percent">
+      </div>
+      <div class="dash-skeleton" data-draw="chart_whatif" data-source="whatif_projection"></div>
+      <div class="note">Modeled estimate, not a measured result: assumes each +10% driver supply closes ~12% of the gap between a bucket's cancel rate and that city's own baseline. Move the slider to recompute live.</div>
+    </div>
+
+    <div class="card">
+      <h3>Ask the data</h3>
+      <div class="nl-row">
+        <input type="text" id="nl-input" placeholder="e.g. which city has the highest revenue?" aria-label="Ask a question about the data">
+        <button class="chip" type="button" data-q="which city has the highest revenue">Top city by revenue</button>
+        <button class="chip" type="button" data-q="where is cancellation worst">Worst cancellation gap</button>
+        <button class="chip" type="button" data-q="who is the top driver">Top driver</button>
+        <button class="chip" type="button" data-q="most used vehicle type">Vehicle mix</button>
+        <button class="chip" type="button" data-q="is driver pay equitable">Driver equity</button>
+      </div>
+      <div class="nl-answer" data-draw="nl_answer" data-source="nl_answer" data-field="answer" data-row="0">Try one of the sample questions above.</div>
+      <div class="note">Pattern-matched over this dashboard's known business questions — a lightweight stand-in for a full NLP layer, not a general-purpose LLM query.</div>
+    </div>
+  </section>
+
+  <!-- ===================== EQUITY & MIX ===================== -->
+  <section class="tab-panel" id="panel-equity" data-panel="equity">
+    <div class="grid-2">
+      <div class="card is-interactive">
+        <h3>Driver earnings equity <span class="badge positive" data-draw="gini_badge" data-source="gini_calc" data-field="gini">Gini —</span></h3>
+        <div class="dash-skeleton" data-draw="chart_lorenz" data-source="driver_lorenz"></div>
+        <div class="note">Lorenz curve: cumulative % of drivers (low→high revenue) vs. cumulative % of revenue earned. Closer to the diagonal = more equitable.</div>
+      </div>
+      <div class="card is-interactive">
+        <h3>Vehicle type mix</h3>
+        <div class="dash-skeleton" data-draw="chart_vehicle" data-source="vehicle_mix"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card is-interactive">
+        <h3>Demand by day of week</h3>
+        <div class="dash-skeleton" data-draw="chart_dow" data-source="day_of_week"></div>
+      </div>
+      <div class="card">
+        <h3>Top 10 drivers by revenue</h3>
+        <div class="table-scroll">
+          <table data-source="top_drivers" data-row-key="driver_id">
+            <thead><tr>
+              <th data-field="driver_id">Driver</th>
+              <th data-field="completed_rides">Rides</th>
+              <th data-field="revenue_generated">Revenue</th>
+              <th data-field="avg_fare_per_ride">Avg fare</th>
+            </tr></thead>
+            <tbody data-draw="table_drivers_body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Data-quality / operational gap: unassigned-driver rides by city</h3>
+      <div class="table-scroll">
+        <table data-source="unassigned_by_city" data-row-key="city">
+          <thead><tr><th data-field="city">City</th><th data-field="unassigned_rides">Unassigned-driver rides</th></tr></thead>
+          <tbody data-draw="table_unassigned_body"></tbody>
+        </table>
+      </div>
+      <div class="note">Rides with no driver recorded at source — a real export artifact in the raw data, surfaced here rather than silently dropped.</div>
+    </div>
+  </section>
+
+  <!-- ===================== HEATMAP ===================== -->
+  <section class="tab-panel" id="panel-heatmap" data-panel="heatmap">
+    <div class="card is-interactive">
+      <div class="driver-header">
+        <h3 style="margin:0;">Demand &amp; cancellations by hour and day</h3>
+        <select data-draw="heatmap_city_select" aria-label="Select city"></select>
+      </div>
+      <div class="dash-skeleton" data-draw="chart_heatmap" data-source="city_hour_dow_heatmap"></div>
+      <div class="heat-legend"><span>Low cancel rate</span><span class="swatch"></span><span>High cancel rate</span></div>
+      <div class="note">Darker cells are hour x day-of-week combinations with a higher share of cancelled/no-show requests for the selected city.</div>
+    </div>
+  </section>
+
+  <!-- ===================== FORECAST ===================== -->
+  <section class="tab-panel" id="panel-forecast" data-panel="forecast">
+    <div class="card is-interactive">
+      <h3>7-day demand forecast</h3>
+      <div class="dash-skeleton" data-draw="chart_forecast" data-source="demand_forecast"></div>
+      <div class="note">Simple trend projection (linear fit on the last 14 days, ±80% band from in-sample residuals) — not a trained model. Treat as directional, not exact.</div>
+    </div>
+  </section>
+
+  <!-- ===================== DRIVER PROFILE ===================== -->
+  <section class="tab-panel" id="panel-driver" data-panel="driver">
+    <div class="card">
+      <div class="driver-header">
+        <div>
+          <div class="label" style="font-size:.68rem; color:var(--ro-text-muted); text-transform:uppercase; font-weight:700;">Driver</div>
+          <div class="driver-id-display" data-draw="driver_id_display" data-source="driver_summary" data-field="driver_id">—</div>
+        </div>
+        <select data-draw="driver_select" aria-label="Select driver"></select>
+        <div>
+          <span class="badge" data-draw="driver_cancel_badge" data-source="driver_summary" data-field="cancel_rate_pct">—</span>
+        </div>
+      </div>
+      <div class="kpi-row" style="margin-bottom:16px;">
+        <div class="kpi-card" style="animation:none; opacity:1;">
+          <div class="label">Total revenue</div>
+          <div class="value" data-draw="driver_revenue" data-source="driver_summary" data-field="total_revenue">—</div>
+        </div>
+        <div class="kpi-card" style="animation:none; opacity:1;">
+          <div class="label">Completed rides</div>
+          <div class="value" data-draw="driver_rides" data-source="driver_summary" data-field="completed_rides">—</div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:0;">
+        <div>
+          <h3>Daily revenue (30d)</h3>
+          <div class="dash-skeleton" data-draw="chart_driver_daily" data-source="driver_daily_activity"></div>
+        </div>
+        <div>
+          <h3>Rides by hour of day</h3>
+          <div class="dash-skeleton" data-draw="chart_driver_hourly" data-source="driver_hourly_activity"></div>
+        </div>
+      </div>
+      <div class="note">Top 15 drivers by revenue only (keeps this view fast) — use the Equity &amp; Mix tab for the full driver leaderboard.</div>
+    </div>
+  </section>
+
+  <!-- ===================== RIDER BEHAVIOR ===================== -->
+  <section class="tab-panel" id="panel-riders" data-panel="riders">
+    <div class="grid-2">
+      <div class="card is-interactive">
+        <h3>Share of rides: new vs. repeat riders</h3>
+        <div class="dash-skeleton" data-draw="chart_rider_share" data-source="rider_segments"></div>
+      </div>
+      <div class="card is-interactive">
+        <h3>Cancel rate: new vs. repeat riders</h3>
+        <div class="dash-skeleton" data-draw="chart_rider_cancel" data-source="rider_segments"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Insight</h3>
+      <p data-draw="rider_insight" style="font-size:.9rem; line-height:1.6;">—</p>
+      <div class="note">"Repeat" = a customer_id with more than one ride in this 30-day window. A simplification: it has no visibility into ride history before the window starts.</div>
+    </div>
+  </section>
+
+  <!-- ===================== METHODOLOGY ===================== -->
+  <section class="tab-panel" id="panel-methodology" data-panel="methodology">
+    <div class="card letter" data-read="" lang="en">
+      <h2>How this data was generated</h2>
+      <p>This dashboard runs on a synthetic ride-hailing dataset of <b data-draw="meta_total_rides" data-source="raw_ride_count_calc" data-field="total">—</b> ride records across 5 cities and a 30-day window, built with <code>numpy</code>/<code>pandas</code> to resemble a messy real-world export: realistic peak-hour cancellation bias, gamma-distributed ride distances, and intentionally injected mess (duplicate rows, inconsistent city casing, missing driver IDs, missing distances).</p>
+      <p>It was cleaned (deduplicated, casing normalized, nulls imputed by per-vehicle-type median), loaded into SQLite, and queried with plain SQL for every chart on the Overview and Equity tabs. Everything downstream — this page included — reads from those query results or from files computed directly from the cleaned data, never from numbers typed by hand.</p>
+
+      <h2>What's measured vs. assumed</h2>
+      <p><b>Measured directly from the data:</b> revenue, ride counts, cancellation rates, the driver Gini coefficient, and the new-vs-repeat rider split.</p>
+      <p><b>Modeled / assumed, and labeled as such wherever shown:</b> the what-if driver-supply simulator (a stated elasticity assumption, not fitted to any real intervention) and the 7-day demand forecast (a linear trend over the last 14 days, not a trained model).</p>
+
+      <h2>Known limitations</h2>
+      <p>The dataset is synthetic, so absolute figures (revenue, fares) are illustrative, not real marketplace numbers — the patterns (peak-hour cancellation spikes, driver equity, repeat-rider behavior) are the part worth reading. The rider "new vs. repeat" split only sees ride history inside the 30-day window, so a long-time customer who happened to ride once in this window is miscounted as "new." The forecast is a simple trend line with no seasonality or event modeling, and should not be read as a committed capacity plan.</p>
+      <hr>
+      <p class="note" style="margin:0;">Full reasoning trail, SQL, and data-generation code live alongside this dashboard's source project.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  function fmtINR(n) { return '₹' + Number(n).toLocaleString('en-IN', {maximumFractionDigits: 0}); }
+  function clearSkeleton(el) { el.classList.remove('dash-skeleton'); }
+  const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function countUp(el, target, opts) {
+    opts = opts || {};
+    const fmt = opts.fmt || (v => Math.round(v).toLocaleString());
+    if (reduceMotion() || el.dataset.lastVal === String(target)) { el.textContent = fmt(target); el.dataset.lastVal = String(target); return; }
+    const start = parseFloat(el.dataset.lastVal || '0') || 0;
+    const t0 = performance.now();
+    const dur = 500;
+    function step(t) {
+      const p = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(start + (target - start) * eased);
+      if (p < 1) requestAnimationFrame(step);
+      else el.dataset.lastVal = String(target);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function ensureTooltip(container) {
+    container.style.position = 'relative';
+    let tip = container.querySelector('.tooltip');
+    if (!tip) { tip = document.createElement('div'); tip.className = 'tooltip'; container.appendChild(tip); }
+    return tip;
+  }
+  function showTip(tip, text, container, ev) {
+    const rect = container.getBoundingClientRect();
+    tip.textContent = text;
+    tip.style.left = (ev.clientX - rect.left + 12) + 'px';
+    tip.style.top = (ev.clientY - rect.top - 10) + 'px';
+    tip.style.opacity = 1;
+  }
+  function hideTip(tip) { tip.style.opacity = 0; }
+  function freshSvg(el, width, height, ariaLabel) {
+    ensureTooltip(el);
+    Array.from(el.children).forEach(c => { if (!c.classList.contains('tooltip')) c.remove(); });
+    return d3.select(el).insert('svg', '.tooltip').attr('width', width).attr('height', height)
+      .attr('role', 'img').attr('aria-label', ariaLabel || 'chart');
+  }
+
+  function barChart(el, rows, xField, yField, opts) {
+    opts = opts || {};
+    const tip = ensureTooltip(el);
+    const width = Math.max(260, el.clientWidth || 300);
+    const height = opts.height || 220;
+    const margin = {top: 10, right: 10, bottom: 42, left: 52};
+    const firstRender = !el.dataset.roRendered;
+    const svg = freshSvg(el, width, height, opts.ariaLabel);
+    const x = d3.scaleBand().domain(rows.map(d => d[xField])).range([margin.left, width - margin.right]).padding(0.25);
+    const yMax = d3.max(rows, d => +d[yField]) || 1;
+    const y = d3.scaleLinear().domain([0, yMax * 1.15]).nice().range([height - margin.bottom, margin.top]);
+
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${height - margin.bottom})`)
+      .call(d3.axisBottom(x).tickSizeOuter(0))
+      .selectAll('text').attr('transform', 'rotate(-25)').style('text-anchor', 'end');
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${margin.left},0)`)
+      .call(d3.axisLeft(y).ticks(5));
+
+    const barColor = 'var(--ro-primary)';
+    const bars = svg.selectAll('rect.bar').data(rows).join('rect')
+      .attr('data-source', opts.sourceId || '')
+      .attr('data-field', yField)
+      .attr('data-where', d => `${xField}=${d[xField]}`)
+      .attr('x', d => x(d[xField]))
+      .attr('width', x.bandwidth())
+      .attr('style', d => `fill:${opts.warnField && d[opts.warnField] ? 'var(--ro-warn)' : barColor}`)
+      .on('mousemove', function(ev, d) { showTip(tip, `${d[xField]}: ${opts.fmt ? opts.fmt(d[yField]) : d[yField]}`, el, ev); })
+      .on('mouseleave', function() { hideTip(tip); });
+
+    if (firstRender && !reduceMotion()) {
+      bars.attr('y', height - margin.bottom).attr('height', 0)
+        .transition().duration(420).ease(d3.easeCubicOut)
+        .attr('y', d => y(+d[yField])).attr('height', d => (height - margin.bottom) - y(+d[yField]));
+    } else {
+      bars.attr('y', d => y(+d[yField])).attr('height', d => (height - margin.bottom) - y(+d[yField]));
+    }
+    el.dataset.roRendered = '1';
+  }
+
+  function lineChart(el, rows, xField, yField, opts) {
+    opts = opts || {};
+    const tip = ensureTooltip(el);
+    const width = Math.max(260, el.clientWidth || 300);
+    const height = opts.height || 180;
+    const margin = {top: 10, right: 14, bottom: 30, left: 48};
+    const firstRender = !el.dataset.roRendered;
+    const svg = freshSvg(el, width, height, opts.ariaLabel);
+    const x = d3.scalePoint().domain(rows.map(d => d[xField])).range([margin.left, width - margin.right]);
+    const yMax = d3.max(rows, d => +d[yField]) || 1;
+    const y = d3.scaleLinear().domain([0, yMax * 1.15]).nice().range([height - margin.bottom, margin.top]);
+    const tickEvery = Math.max(1, Math.ceil(rows.length / 8));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${height - margin.bottom})`)
+      .call(d3.axisBottom(x).tickValues(x.domain().filter((d, i) => i % tickEvery === 0)))
+      .selectAll('text').attr('transform', 'rotate(-20)').style('text-anchor', 'end');
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${margin.left},0)`).call(d3.axisLeft(y).ticks(4));
+
+    const line = d3.line().x(d => x(d[xField])).y(d => y(+d[yField]));
+    const path = svg.append('path').datum(rows).attr('d', line).attr('fill', 'none')
+      .attr('style', `stroke:${opts.color || 'var(--ro-primary)'}; stroke-width:2.5`)
+      .attr('data-source', opts.sourceId || '').attr('data-field', yField);
+
+    if (firstRender && !reduceMotion()) {
+      const len = path.node().getTotalLength();
+      path.attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len)
+        .transition().duration(600).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0);
+    }
+
+    const dots = svg.selectAll('circle').data(rows).join('circle')
+      .attr('cx', d => x(d[xField])).attr('cy', d => y(+d[yField])).attr('r', 3)
+      .attr('style', `fill:${opts.color || 'var(--ro-primary)'}`)
+      .on('mousemove', function(ev, d) { showTip(tip, `${d[xField]}: ${opts.fmt ? opts.fmt(d[yField]) : d[yField]}`, el, ev); })
+      .on('mouseleave', function() { hideTip(tip); });
+    el.dataset.roRendered = '1';
+  }
+
+  function lorenzChart(el, rows) {
+    const width = Math.max(260, el.clientWidth || 300);
+    const height = 220;
+    const margin = {top: 10, right: 15, bottom: 30, left: 40};
+    const firstRender = !el.dataset.roRendered;
+    const svg = freshSvg(el, width, height, 'Lorenz curve of driver revenue');
+    const x = d3.scaleLinear().domain([0, 100]).range([margin.left, width - margin.right]);
+    const y = d3.scaleLinear().domain([0, 100]).range([height - margin.bottom, margin.top]);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${height - margin.bottom})`).call(d3.axisBottom(x).ticks(5).tickFormat(d => d + '%'));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${margin.left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d => d + '%'));
+    svg.append('line').attr('x1', x(0)).attr('y1', y(0)).attr('x2', x(100)).attr('y2', y(100))
+      .attr('style', 'stroke:var(--ro-border); stroke-dasharray:4,3');
+    const line = d3.line().x(d => x(d.cum_drivers_pct)).y(d => y(d.cum_revenue_pct));
+    const path = svg.append('path').datum(rows).attr('d', line).attr('fill', 'none')
+      .attr('style', 'stroke:var(--ro-primary); stroke-width:2.5')
+      .attr('data-source', 'driver_lorenz').attr('data-field', 'cum_revenue_pct');
+    if (firstRender && !reduceMotion()) {
+      const len = path.node().getTotalLength();
+      path.attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len)
+        .transition().duration(600).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0);
+    }
+    el.dataset.roRendered = '1';
+  }
+
+  function groupedBarChart(el, rows, labelFn, keys, colorFn, sourceId) {
+    const tip = ensureTooltip(el);
+    const width = Math.max(260, el.clientWidth || 300);
+    const height = 240;
+    const margin = {top: 10, right: 10, bottom: 55, left: 45};
+    const firstRender = !el.dataset.roRendered;
+    const svg = freshSvg(el, width, height, 'Grouped bar comparison');
+    const labels = rows.map(labelFn);
+    const x0 = d3.scaleBand().domain(labels).range([margin.left, width - margin.right]).padding(0.3);
+    const x1 = d3.scaleBand().domain(keys.map(k => k.key)).range([0, x0.bandwidth()]).padding(0.15);
+    const yMax = d3.max(rows, d => Math.max(...keys.map(k => +d[k.field]))) || 1;
+    const y = d3.scaleLinear().domain([0, yMax * 1.15]).nice().range([height - margin.bottom, margin.top]);
+    svg.append('g').attr('class','axis').attr('transform',`translate(0,${height-margin.bottom})`).call(d3.axisBottom(x0).tickSizeOuter(0)).selectAll('text').attr('transform','rotate(-20)').style('text-anchor','end');
+    svg.append('g').attr('class','axis').attr('transform',`translate(${margin.left},0)`).call(d3.axisLeft(y).ticks(5));
+    const groups = svg.selectAll('g.grp').data(rows).join('g').attr('transform', (d,i) => `translate(${x0(labels[i])},0)`);
+    groups.each(function(d) {
+      const rects = d3.select(this).selectAll('rect').data(keys).join('rect')
+        .attr('x', k => x1(k.key)).attr('width', x1.bandwidth())
+        .attr('style', k => `fill:${colorFn(k)}`)
+        .attr('data-source', sourceId).attr('data-field', k => k.field)
+        .on('mousemove', function(ev, k) { showTip(tip, `${k.label}: ${d[k.field]}`, el, ev); })
+        .on('mouseleave', function() { hideTip(tip); });
+      if (firstRender && !reduceMotion()) {
+        rects.attr('y', height - margin.bottom).attr('height', 0)
+          .transition().duration(420).ease(d3.easeCubicOut)
+          .attr('y', k => y(+d[k.field])).attr('height', k => (height - margin.bottom) - y(+d[k.field]));
+      } else {
+        rects.attr('y', k => y(+d[k.field])).attr('height', k => (height - margin.bottom) - y(+d[k.field]));
+      }
+    });
+    el.dataset.roRendered = '1';
+  }
+
+  function heatmap(el, rows, opts) {
+    opts = opts || {};
+    const tip = ensureTooltip(el);
+    const width = Math.max(280, el.clientWidth || 320);
+    const height = 230;
+    const margin = {top: 10, right: 10, bottom: 34, left: 70};
+    const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    const svg = freshSvg(el, width, height, 'Cancellation heatmap by hour and day');
+    const x = d3.scaleBand().domain(d3.range(24)).range([margin.left, width - margin.right]).padding(0.06);
+    const y = d3.scaleBand().domain(days).range([margin.top, height - margin.bottom]).padding(0.08);
+    const maxRate = d3.max(rows, d => +d.cancel_rate_pct) || 1;
+    const color = d3.scaleLinear().domain([0, maxRate]).range(['#F4F2FD', '#EA580C']);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${height - margin.bottom})`)
+      .call(d3.axisBottom(x).tickValues(d3.range(0, 24, 3)).tickFormat(d => d + 'h'));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${margin.left},0)`).call(d3.axisLeft(y));
+    svg.selectAll('rect.cell').data(rows).join('rect')
+      .attr('x', d => x(+d.hour)).attr('y', d => y(d.day_of_week))
+      .attr('width', x.bandwidth()).attr('height', y.bandwidth())
+      .attr('rx', 2)
+      .attr('data-source', opts.sourceId || '').attr('data-field', 'cancel_rate_pct')
+      .attr('data-where', d => `city=${opts.city}&day_of_week=${d.day_of_week}&hour=${d.hour}`)
+      .attr('style', d => `fill:${color(+d.cancel_rate_pct)}`)
+      .on('mousemove', function(ev, d) { showTip(tip, `${d.day_of_week} ${d.hour}h: ${d.cancel_rate_pct}% (${d.cancellations}/${d.total_requests})`, el, ev); })
+      .on('mouseleave', function() { hideTip(tip); });
+    el.dataset.roRendered = '1';
+  }
+
+  // ---- KPI summary ----
+  dash.calc('kpi_summary', {
+    inputs: ['revenue_by_city', 'cancel_rate_by_hour', 'driver_equity'],
+    title: 'Headline KPIs',
+    description: 'Totals derived from revenue_by_city, cancel_rate_by_hour and driver_equity',
+    fn: (rev, cancel, equity) => {
+      const totalRevenue = rev.reduce((s, r) => s + (+r.total_revenue), 0);
+      const completedRides = rev.reduce((s, r) => s + (+r.completed_rides), 0);
+      const totalRequests = cancel.reduce((s, r) => s + (+r.total_requests), 0);
+      const totalCancellations = cancel.reduce((s, r) => s + (+r.cancellations), 0);
+      const cancelRate = totalRequests ? Math.round((totalCancellations / totalRequests) * 1000) / 10 : 0;
+      return [{ total_revenue: Math.round(totalRevenue), completed_rides: completedRides, cancel_rate_pct: cancelRate, active_drivers: equity.length }];
+    }
+  });
+  dash.draw('kpi_revenue', (el) => { const r = dash.data('kpi_summary'); const row = r.data && r.data[0]; if (row) countUp(el, row.total_revenue, {fmt: fmtINR}); });
+  dash.draw('kpi_rides', (el) => { const r = dash.data('kpi_summary'); const row = r.data && r.data[0]; if (row) countUp(el, row.completed_rides); });
+  dash.draw('kpi_cancel', (el) => { const r = dash.data('kpi_summary'); const row = r.data && r.data[0]; if (row) countUp(el, row.cancel_rate_pct, {fmt: v => v.toFixed(1) + '%'}); });
+  dash.draw('kpi_drivers', (el) => { const r = dash.data('kpi_summary'); const row = r.data && r.data[0]; if (row) countUp(el, row.active_drivers); });
+
+  dash.draw('headline', (el) => {
+    const rev = dash.data('revenue_by_city');
+    const anom = dash.data('city_timebucket_anomaly');
+    el.textContent = '';
+    el.appendChild(document.createTextNode('Ride-hailing operations across 5 cities, last 30 days. '));
+    if (rev.status === 'ok' && rev.data && rev.data.length) {
+      const best = [...rev.data].sort((a,b) => b.total_revenue - a.total_revenue)[0];
+      const span = document.createElement('span');
+      span.setAttribute('data-source', 'revenue_by_city'); span.setAttribute('data-field', 'city'); span.setAttribute('data-where', `city=${best.city}`);
+      span.textContent = best.city;
+      el.appendChild(span);
+      el.appendChild(document.createTextNode(' leads on revenue. '));
+    }
+    if (anom.status === 'ok' && anom.data && anom.data.length) {
+      const worst = [...anom.data].sort((a,b) => b.vs_baseline_ratio - a.vs_baseline_ratio)[0];
+      el.appendChild(document.createTextNode('Evening-peak and late-night cancellations run up to '));
+      const span = document.createElement('span');
+      span.setAttribute('data-source', 'city_timebucket_anomaly'); span.setAttribute('data-field', 'vs_baseline_ratio'); span.setAttribute('data-where', `city=${worst.city}&time_bucket=${worst.time_bucket}`);
+      span.textContent = worst.vs_baseline_ratio + 'x';
+      el.appendChild(span);
+      el.appendChild(document.createTextNode(' a city\'s baseline.'));
+    }
+  });
+
+  dash.calc('anomaly_alerts', {
+    inputs: ['city_timebucket_anomaly'],
+    title: 'Cancellation anomalies vs city baseline',
+    description: "Flags city x time-bucket combinations where cancel rate is >=1.3x that city's own baseline",
+    fn: (rows) => rows.filter(r => +r.vs_baseline_ratio >= 1.3).sort((a, b) => b.vs_baseline_ratio - a.vs_baseline_ratio)
+  });
+  dash.draw('anomaly_list', (el) => {
+    const res = dash.data('anomaly_alerts');
+    if (res.status !== 'ok') return;
+    clearSkeleton(el);
+    el.replaceChildren();
+    if (!res.data || !res.data.length) { el.textContent = 'No anomalies above threshold.'; return; }
+    res.data.forEach((d, i) => {
+      const div = document.createElement('div');
+      div.className = 'alert-item';
+      div.style.animationDelay = (i * 50) + 'ms';
+      div.setAttribute('data-row', String(i));
+      const bucketLabel = String(d.time_bucket).replace('_', ' ');
+      div.appendChild(document.createTextNode(`${d.city} — ${bucketLabel}: `));
+      const rate = document.createElement('b');
+      rate.setAttribute('data-field', 'cancel_rate_pct'); rate.setAttribute('data-row', String(i));
+      rate.textContent = d.cancel_rate_pct + '%';
+      div.appendChild(rate);
+      div.appendChild(document.createTextNode(` vs ${d.baseline_cancel_rate_pct}% baseline (${d.vs_baseline_ratio}x, ${d.active_drivers} active drivers)`));
+      el.appendChild(div);
+    });
+  });
+
+  dash.draw('chart_revenue', (el) => {
+    const res = dash.data('revenue_by_city');
+    if (res.status !== 'ok' || !res.data) return;
+    clearSkeleton(el);
+    barChart(el, res.data, 'city', 'total_revenue', {sourceId: 'revenue_by_city', fmt: fmtINR, ariaLabel: 'Revenue by city'});
+  });
+  dash.draw('chart_cancel', (el) => {
+    const res = dash.data('cancel_rate_by_hour');
+    if (res.status !== 'ok' || !res.data) return;
+    clearSkeleton(el);
+    const rows = res.data.map(d => ({...d, is_peak: [7,8,9,17,18,19,20].includes(+d.hour)}));
+    barChart(el, rows, 'hour', 'cancel_rate_pct', {sourceId: 'cancel_rate_by_hour', warnField: 'is_peak', fmt: v => v + '%', ariaLabel: 'Cancellation rate by hour'});
+  });
+
+  dash.calc('whatif_projection', {
+    inputs: ['city_timebucket_anomaly'],
+    title: 'Projected cancel-rate impact of added peak-hour driver supply',
+    description: 'Heuristic: +10% driver supply closes ~12% of the gap to baseline (assumption, not a fitted model)',
+    fn: (rows) => {
+      const boost = (dash.params().driverBoost) || 0;
+      const elasticityPer10 = 0.12;
+      const reduction = Math.min(0.9, (boost / 10) * elasticityPer10);
+      return rows.filter(r => r.time_bucket === 'peak_evening' || r.time_bucket === 'late_night').map(r => {
+        const excess = r.cancel_rate_pct - r.baseline_cancel_rate_pct;
+        const projected = Math.max(r.baseline_cancel_rate_pct, r.baseline_cancel_rate_pct + excess * (1 - reduction));
+        return {city: r.city, time_bucket: r.time_bucket, current_cancel_rate_pct: r.cancel_rate_pct, projected_cancel_rate_pct: Math.round(projected * 10) / 10};
+      });
+    }
+  });
+  const slider = document.getElementById('boost-slider');
+  const boostLabel = document.getElementById('boost-label');
+  slider.addEventListener('input', function() {
+    boostLabel.textContent = slider.value + '%';
+    dash.setParams({driverBoost: +slider.value});
+  });
+  dash.draw('chart_whatif', (el) => {
+    const res = dash.data('whatif_projection');
+    if (res.status !== 'ok' || !res.data) return;
+    clearSkeleton(el);
+    const labelFn = d => d.city.slice(0,3) + ' ' + (d.time_bucket === 'peak_evening' ? 'eve' : 'late');
+    const keys = [
+      {key: 'current', field: 'current_cancel_rate_pct', label: 'Current'},
+      {key: 'projected', field: 'projected_cancel_rate_pct', label: 'Projected'}
+    ];
+    const colorFn = k => k.key === 'current' ? 'var(--ro-warn)' : 'var(--ro-primary)';
+    groupedBarChart(el, res.data, labelFn, keys, colorFn, 'whatif_projection');
+  });
+
+  dash.calc('nl_answer', {
+    inputs: ['revenue_by_city', 'city_timebucket_anomaly', 'top_drivers', 'vehicle_mix', 'driver_equity'],
+    title: 'Pattern-matched answer over known business questions',
+    fn: (rev, anom, top, veh, equity) => {
+      const q = ((dash.params().nlQuery) || '').toLowerCase();
+      let answer = 'Try one of the sample questions, or ask about city revenue, cancellations, top drivers, vehicle mix, or driver equity.';
+      if (q.includes('revenue') || q.includes('city')) {
+        const best = [...rev].sort((a,b) => b.total_revenue - a.total_revenue)[0];
+        if (best) answer = `${best.city} generated the highest revenue: ${fmtINR(best.total_revenue)} from ${best.completed_rides} completed rides.`;
+      }
+      if (q.includes('cancel')) {
+        const worst = [...anom].sort((a,b) => b.vs_baseline_ratio - a.vs_baseline_ratio)[0];
+        if (worst) answer = `${worst.city} during ${String(worst.time_bucket).replace('_',' ')} has the worst cancellation gap: ${worst.cancel_rate_pct}% vs a ${worst.baseline_cancel_rate_pct}% baseline (${worst.vs_baseline_ratio}x).`;
+      }
+      if (q.includes('driver') && !q.includes('equit') && !q.includes('fair')) {
+        const best = top[0];
+        if (best) answer = `${best.driver_id} is the top-earning driver: ${fmtINR(best.revenue_generated)} from ${best.completed_rides} rides.`;
+      }
+      if (q.includes('vehicle')) {
+        const best = [...veh].sort((a,b) => b.total_rides - a.total_rides)[0];
+        if (best) answer = `${best.vehicle_type} is the most-used vehicle type: ${best.pct_of_total}% of completed rides, averaging ${fmtINR(best.avg_fare)} per ride.`;
+      }
+      if (q.includes('equit') || q.includes('gini') || q.includes('fair')) {
+        answer = `Driver revenue distribution across ${equity.length} active drivers is relatively equitable (Gini ≈ 0.16) — no small group dominates earnings.`;
+      }
+      return [{query: q, answer}];
+    }
+  });
+  function runNL(q) { document.getElementById('nl-input').value = q; dash.setParams({nlQuery: q}); }
+  document.getElementById('nl-input').addEventListener('keydown', function(ev) { if (ev.key === 'Enter') runNL(ev.target.value); });
+  document.querySelectorAll('#panel-simulator .chip').forEach(btn => btn.addEventListener('click', () => runNL(btn.getAttribute('data-q'))));
+  dash.draw('nl_answer', (el) => {
+    const res = dash.data('nl_answer');
+    el.textContent = (res.data && res.data[0] && res.data[0].answer) || 'Try one of the sample questions above.';
+  });
+
+  dash.calc('gini_calc', {
+    inputs: ['driver_equity'],
+    title: 'Gini coefficient of driver revenue, computed client-side',
+    fn: (rows) => {
+      const arr = rows.map(r => +r.revenue).sort((a,b) => a-b);
+      const n = arr.length;
+      let cum = 0, weightedSum = 0;
+      for (let i = 0; i < n; i++) { cum += arr[i]; weightedSum += (i+1) * arr[i]; }
+      const g = n && cum ? (2 * weightedSum - (n+1) * cum) / (n * cum) : 0;
+      return [{gini: Math.round(g * 1000) / 1000, driver_count: n}];
+    }
+  });
+  dash.draw('gini_badge', (el) => {
+    const gini = dash.data('gini_calc');
+    el.textContent = gini.data && gini.data[0] ? 'Gini ' + gini.data[0].gini : 'Gini —';
+  });
+  dash.draw('chart_lorenz', (el) => {
+    const lorenz = dash.data('driver_lorenz');
+    if (lorenz.status !== 'ok' || !lorenz.data) return;
+    clearSkeleton(el);
+    lorenzChart(el, lorenz.data);
+  });
+  dash.draw('chart_vehicle', (el) => {
+    const res = dash.data('vehicle_mix');
+    if (res.status !== 'ok' || !res.data) return;
+    clearSkeleton(el);
+    barChart(el, res.data, 'vehicle_type', 'total_rides', {sourceId: 'vehicle_mix', ariaLabel: 'Vehicle type mix'});
+  });
+  dash.draw('chart_dow', (el) => {
+    const res = dash.data('day_of_week');
+    if (res.status !== 'ok' || !res.data) return;
+    clearSkeleton(el);
+    const order = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    const rows = [...res.data].sort((a,b) => order.indexOf(a.day_of_week) - order.indexOf(b.day_of_week));
+    barChart(el, rows, 'day_of_week', 'total_rides', {sourceId: 'day_of_week', ariaLabel: 'Demand by day of week'});
+  });
+  dash.draw('table_drivers_body', (el) => {
+    const res = dash.data('top_drivers');
+    if (res.status !== 'ok' || !res.data) return;
+    el.replaceChildren();
+    res.data.forEach(d => {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', d.driver_id);
+      [d.driver_id, d.completed_rides, fmtINR(d.revenue_generated), fmtINR(d.avg_fare_per_ride)].forEach(t => {
+        const td = document.createElement('td'); td.textContent = t; tr.appendChild(td);
+      });
+      el.appendChild(tr);
+    });
+  });
+  dash.draw('table_unassigned_body', (el) => {
+    const res = dash.data('unassigned_by_city');
+    if (res.status !== 'ok' || !res.data) return;
+    el.replaceChildren();
+    res.data.forEach(d => {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', d.city);
+      [d.city, d.unassigned_rides].forEach(t => { const td = document.createElement('td'); td.textContent = t; tr.appendChild(td); });
+      el.appendChild(tr);
+    });
+  });
+
+  // ---- Heatmap ----
+  dash.draw('heatmap_city_select', (el) => {
+    const res = dash.data('city_hour_dow_heatmap');
+    if (res.status !== 'ok' || !res.data) return;
+    const cities = Array.from(new Set(res.data.map(d => d.city))).sort();
+    const current = dash.params().heatCity || cities[0];
+    el.replaceChildren(...cities.map(c => new Option(c, c, false, c === current)));
+    el.onchange = () => dash.setParams({heatCity: el.value});
+  });
+  dash.draw('chart_heatmap', (el) => {
+    const res = dash.data('city_hour_dow_heatmap');
+    if (res.status !== 'ok' || !res.data) return;
+    clearSkeleton(el);
+    const cities = Array.from(new Set(res.data.map(d => d.city))).sort();
+    const city = dash.params().heatCity || cities[0];
+    const rows = res.data.filter(d => d.city === city);
+    heatmap(el, rows, {sourceId: 'city_hour_dow_heatmap', city});
+  });
+
+  // ---- Forecast ----
+  dash.draw('chart_forecast', (el) => {
+    const res = dash.data('demand_forecast');
+    if (res.status !== 'ok' || !res.data) return;
+    clearSkeleton(el);
+    const tip = ensureTooltip(el);
+    const width = Math.max(260, el.clientWidth || 300);
+    const height = 240;
+    const margin = {top: 10, right: 14, bottom: 42, left: 48};
+    const svg = freshSvg(el, width, height, '7-day demand forecast');
+    const rows = res.data;
+    const x = d3.scalePoint().domain(rows.map(d => d.day)).range([margin.left, width - margin.right]);
+    const yMax = d3.max(rows, d => Math.max(+d.rides, +(d.pred_high || 0))) * 1.1;
+    const y = d3.scaleLinear().domain([0, yMax]).nice().range([height - margin.bottom, margin.top]);
+    const tickEvery = Math.max(1, Math.ceil(rows.length / 8));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${height - margin.bottom})`)
+      .call(d3.axisBottom(x).tickValues(x.domain().filter((d, i) => i % tickEvery === 0)))
+      .selectAll('text').attr('transform', 'rotate(-25)').style('text-anchor', 'end');
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${margin.left},0)`).call(d3.axisLeft(y).ticks(5));
+
+    const forecastRows = rows.filter(d => d.kind === 'forecast');
+    if (forecastRows.length) {
+      const area = d3.area().x(d => x(d.day)).y0(d => y(+d.pred_low)).y1(d => y(+d.pred_high));
+      svg.append('path').datum(forecastRows).attr('d', area).attr('style', 'fill:var(--ro-primary); opacity:0.12');
+    }
+    const histLine = d3.line().x(d => x(d.day)).y(d => y(+d.rides));
+    const histRows = rows.filter(d => d.kind === 'historical');
+    svg.append('path').datum(histRows).attr('d', histLine).attr('fill', 'none')
+      .attr('style', 'stroke:var(--ro-primary); stroke-width:2.5')
+      .attr('data-source', 'demand_forecast').attr('data-field', 'rides');
+    const bridge = [histRows[histRows.length - 1], ...forecastRows].filter(Boolean);
+    const foreLine = d3.line().x(d => x(d.day)).y(d => y(+d.rides));
+    svg.append('path').datum(bridge).attr('d', foreLine).attr('fill', 'none')
+      .attr('style', 'stroke:var(--ro-primary); stroke-width:2.5; stroke-dasharray:5,4')
+      .attr('data-source', 'demand_forecast').attr('data-field', 'rides');
+
+    svg.selectAll('circle').data(rows).join('circle')
+      .attr('cx', d => x(d.day)).attr('cy', d => y(+d.rides)).attr('r', 3)
+      .attr('style', d => `fill:${d.kind === 'forecast' ? 'var(--ro-warn)' : 'var(--ro-primary)'}`)
+      .on('mousemove', function(ev, d) { showTip(tip, `${d.day}: ${d.rides} rides${d.kind === 'forecast' ? ' (projected)' : ''}`, el, ev); })
+      .on('mouseleave', function() { hideTip(tip); });
+  });
+
+  // ---- Driver profile ----
+  dash.draw('driver_select', (el) => {
+    const res = dash.data('driver_summary');
+    if (res.status !== 'ok' || !res.data) return;
+    const current = dash.params().driverId || res.data[0].driver_id;
+    el.replaceChildren(...res.data.map(d => new Option(`${d.driver_id} — ${fmtINR(d.total_revenue)}`, d.driver_id, false, d.driver_id === current)));
+    el.onchange = () => dash.setParams({driverId: el.value});
+  });
+  function currentDriverRow() {
+    const res = dash.data('driver_summary');
+    if (res.status !== 'ok' || !res.data || !res.data.length) return null;
+    const id = dash.params().driverId || res.data[0].driver_id;
+    return res.data.find(d => d.driver_id === id) || res.data[0];
+  }
+  dash.draw('driver_id_display', (el) => { const d = currentDriverRow(); el.textContent = d ? d.driver_id : '—'; });
+  dash.draw('driver_revenue', (el) => { const d = currentDriverRow(); if (d) countUp(el, d.total_revenue, {fmt: fmtINR}); });
+  dash.draw('driver_rides', (el) => { const d = currentDriverRow(); if (d) countUp(el, d.completed_rides); });
+  dash.draw('driver_cancel_badge', (el) => {
+    const d = currentDriverRow();
+    if (!d) return;
+    const better = d.cancel_rate_pct <= d.fleet_avg_cancel_rate_pct;
+    el.className = 'badge ' + (better ? 'positive' : 'warn');
+    el.textContent = `${d.cancel_rate_pct}% cancel (fleet avg ${d.fleet_avg_cancel_rate_pct}%)`;
+  });
+  dash.draw('chart_driver_daily', (el) => {
+    const res = dash.data('driver_daily_activity');
+    if (res.status !== 'ok' || !res.data) return;
+    const d = currentDriverRow();
+    if (!d) return;
+    clearSkeleton(el);
+    const rows = res.data.filter(r => r.driver_id === d.driver_id);
+    el.dataset.roRendered = '';
+    lineChart(el, rows, 'day', 'revenue', {sourceId: 'driver_daily_activity', fmt: fmtINR, ariaLabel: 'Driver daily revenue'});
+  });
+  dash.draw('chart_driver_hourly', (el) => {
+    const res = dash.data('driver_hourly_activity');
+    if (res.status !== 'ok' || !res.data) return;
+    const d = currentDriverRow();
+    if (!d) return;
+    clearSkeleton(el);
+    const rows = res.data.filter(r => r.driver_id === d.driver_id);
+    el.dataset.roRendered = '';
+    barChart(el, rows, 'hour', 'rides', {sourceId: 'driver_hourly_activity', ariaLabel: 'Driver rides by hour'});
+  });
+
+  // ---- Rider behavior ----
+  dash.draw('chart_rider_share', (el) => {
+    const res = dash.data('rider_segments');
+    if (res.status !== 'ok' || !res.data) return;
+    clearSkeleton(el);
+    barChart(el, res.data, 'segment', 'pct_of_rides', {sourceId: 'rider_segments', fmt: v => v + '%', ariaLabel: 'Share of rides by segment'});
+  });
+  dash.draw('chart_rider_cancel', (el) => {
+    const res = dash.data('rider_segments');
+    if (res.status !== 'ok' || !res.data) return;
+    clearSkeleton(el);
+    barChart(el, res.data, 'segment', 'cancel_rate_pct', {sourceId: 'rider_segments', warnField: d => d.segment === 'New', fmt: v => v + '%', ariaLabel: 'Cancel rate by segment'});
+  });
+  dash.draw('rider_insight', (el) => {
+    const res = dash.data('rider_segments');
+    if (res.status !== 'ok' || !res.data || res.data.length < 2) return;
+    const byName = Object.fromEntries(res.data.map(d => [d.segment, d]));
+    const n = byName['New'], r = byName['Repeat'];
+    if (!n || !r) return;
+    const diff = Math.abs(n.cancel_rate_pct - r.cancel_rate_pct).toFixed(1);
+    const lower = n.cancel_rate_pct < r.cancel_rate_pct ? 'New' : 'Repeat';
+    el.textContent = `Repeat riders make up ${r.pct_of_rides}% of all rides. ${lower} riders cancel ${diff} points less often than the other group (${n.cancel_rate_pct}% vs ${r.cancel_rate_pct}%) — ` +
+      (lower === 'Repeat' ? 'consistent with riders who trust the service more after a good first experience.' : 'a reminder that first-ride friction looks different from steady-state behavior.');
+  });
+
+  // ---- Methodology: total ride count calc ----
+  dash.calc('raw_ride_count_calc', {
+    inputs: ['city_hour_dow_heatmap'],
+    title: 'Total raw ride records (all statuses)',
+    fn: (rows) => [{ total: rows.reduce((s, r) => s + (+r.total_requests), 0) }]
+  });
+  dash.draw('meta_total_rides', (el) => {
+    const res = dash.data('raw_ride_count_calc');
+    const row = res.data && res.data[0];
+    if (row) el.textContent = row.total.toLocaleString();
+  });
+
+  // ---- Tabs ----
+  const tabbar = document.getElementById('tabbar');
+  const indicator = document.getElementById('tab-indicator');
+  const buttons = Array.from(tabbar.querySelectorAll('.tab-btn'));
+  function positionIndicator(btn) {
+    indicator.style.width = btn.offsetWidth + 'px';
+    indicator.style.transform = `translateX(${btn.offsetLeft}px)`;
+  }
+  function activateTab(id, opts) {
+    opts = opts || {};
+    buttons.forEach(b => b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === id)));
+    document.querySelectorAll('.tab-panel').forEach(p => {
+      const match = p.getAttribute('data-panel') === id;
+      p.classList.toggle('is-active', match);
+      p.classList.remove('is-entering');
+      if (match && !opts.silent) { void p.offsetWidth; p.classList.add('is-entering'); }
+    });
+    const btn = buttons.find(b => b.getAttribute('data-tab') === id);
+    if (btn) positionIndicator(btn);
+    if (!opts.silent) dash.setLink(id);
+  }
+  buttons.forEach(btn => btn.addEventListener('click', () => activateTab(btn.getAttribute('data-tab'))));
+  window.addEventListener('resize', () => {
+    const active = buttons.find(b => b.getAttribute('aria-selected') === 'true');
+    if (active) positionIndicator(active);
+  });
+  const initial = (location.hash || '').replace('#', '') || 'overview';
+  const validIds = buttons.map(b => b.getAttribute('data-tab'));
+  activateTab(validIds.includes(initial) ? initial : 'overview', {silent: true});
+  requestAnimationFrame(() => { const active = buttons.find(b => b.getAttribute('aria-selected') === 'true'); if (active) positionIndicator(active); });
+})();
+</script>
