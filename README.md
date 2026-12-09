@@ -39,8 +39,10 @@ to decision-ready product.
 11. [Reproducing it locally](#reproducing-it-locally)
 12. [Running it with Docker](#running-it-with-docker)
 13. [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
-14. [Data notes and limitations](#data-notes-and-limitations)
-15. [Suggested GitHub repo](#suggested-github-repo)
+14. [Contributing](#contributing)
+15. [Documentation](#documentation)
+16. [Acknowledgements](#acknowledgements)
+17. [License](#license)
 
 ## ✦ RideOps in 30 seconds
 
@@ -57,7 +59,7 @@ anyone what to *do*. RideOps Analytics turns one into the other, end to end:
 
 > This project simulates a ride-hailing business for portfolio purposes. It
 > does not represent any real company, city, or driver — see
-> [Data notes and limitations](#data-notes-and-limitations).
+> [Real-world relevance](#real-world-relevance).
 
 ## ✦ What this is
 
@@ -367,21 +369,51 @@ The `public/data/` folder holds copies of `data/dash/*.json` and
 `data/dash2/*.json`; if you regenerate those with the Python pipeline above,
 re-copy them into `webapp/public/data/` to refresh the webapp too.
 
-## ✦ Data notes and limitations
+## ✦ Contributing
 
-- All data is **synthetic**, generated to mimic realistic ride-hailing
-  patterns (gamma-distributed trip distances, peak-hour demand and
-  cancellation bias) — it does not represent any real company or city.
-- The raw export is deliberately messy (duplicate rows, inconsistent city
-  casing, missing distances, unassigned drivers) to demonstrate a real
-  cleaning step rather than starting from a tidy CSV.
-- The forecast tab uses a simple linear trend + residual-based band, **not**
-  a trained time-series model — this is stated explicitly in the dashboard's
-  Methodology tab.
-- Driver-level views are limited to the top 15 drivers by revenue, for
-  dashboard performance and readability.
+Contributions, bug reports, and suggestions are welcome.
 
-## ✦ Suggested GitHub repo
+| Step | | What to do |
+|---|---|---|
+| 1 | 🍴 **Fork** | Fork the repo and clone it locally |
+| 2 | 🌿 **Branch** | Create a feature branch — `git checkout -b feature/your-idea` |
+| 3 | 🧪 **Test** | Re-run the pipeline (`scripts/`) and/or `npm run dev` in `webapp/` to confirm nothing's broken |
+| 4 | ✏️ **Commit** | Use clear, descriptive commit messages |
+| 5 | 📬 **Pull request** | Open a PR describing what changed and why |
 
-- **Name:** `rideops-analytics`
-- **Description:** End-to-end ride-hailing analytics: synthetic data generation, a cleaning + SQL pipeline, and an interactive dashboard with anomaly detection, a what-if simulator, demand forecasting, and driver/rider deep-dives.
+> Found a bug or have an idea for a new analysis/tab? Open an
+> [issue](../../issues) first for anything non-trivial, so it can be
+> discussed before you put in the work.
+
+## ✦ Documentation
+
+| Doc | | Covers |
+|---|---|---|
+| [`README.md`](README.md) | 📘 | This file — project overview, setup, architecture |
+| [`dashboard/design_system.md`](dashboard/design_system.md) | 🎨 | Color system, typography, and motion spec (Stitch-authored) |
+| [`dashboard/architecture.svg`](dashboard/architecture.svg) | 🏗️ | Visual pipeline/architecture diagram |
+| [`sql/business_questions.sql`](sql/business_questions.sql) | 🗃️ | The six core SQL business queries, commented |
+| Methodology tab (in-app) | 📝 | Data sources, definitions, and what's real vs. modeled — see [Dashboard features](#dashboard-features) |
+| Script docstrings (`scripts/*.py`) | 🐍 | Inline documentation for each pipeline stage |
+
+## ✦ Acknowledgements
+
+| | Credit | For |
+|---|---|---|
+| 🤖 | [Claude](https://claude.com) (Anthropic) | Dashboard artifact runtime powering the reference dashboard, and build assistance throughout this project |
+| 🎨 | Google Stitch | Color system, typography, and motion spec design |
+| ⚛️ | [React](https://react.dev), [Vite](https://vitejs.dev), [Recharts](https://recharts.org) | The standalone webapp's front-end stack |
+| 📊 | [D3.js](https://d3js.org) | Charting in the original reference dashboard |
+| 🐼 | [pandas](https://pandas.pydata.org), [NumPy](https://numpy.org) | The entire data generation, cleaning, and forecasting pipeline |
+| 🐳 | [Docker](https://www.docker.com) | One-command reproducibility |
+
+## ✦ License
+
+<p align="left">
+  <img src="https://img.shields.io/badge/license-MIT-1E3A8A" alt="license MIT">
+</p>
+
+This project is licensed under the **MIT License** — see [`LICENSE`](LICENSE)
+for the full text. In short: you're free to use, copy, modify, and
+distribute this project, including for commercial purposes, as long as the
+original copyright notice is retained.
