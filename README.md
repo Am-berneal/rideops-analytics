@@ -25,7 +25,7 @@ to decision-ready product.
 
 ---
 
-## ✦ Contents
+## Contents
 
 1. [RideOps in 30 seconds](#rideops-in-30-seconds)
 2. [What this is](#what-this-is)
@@ -34,11 +34,12 @@ to decision-ready product.
 5. [Screenshots](#screenshots)
 6. [Tech stack](#tech-stack)
 7. [Project structure](#project-structure)
-8. [Reproducing it locally](#reproducing-it-locally)
-9. [Running it with Docker](#running-it-with-docker)
-10. [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
-11. [Data notes & limitations](#data-notes--limitations)
-12. [Suggested GitHub repo](#suggested-github-repo)
+8. [How it works](#how-it-works)
+9. [Reproducing it locally](#reproducing-it-locally)
+10. [Running it with Docker](#running-it-with-docker)
+11. [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
+12. [Data notes and limitations](#data-notes-and-limitations)
+13. [Suggested GitHub repo](#suggested-github-repo)
 
 ## ✦ RideOps in 30 seconds
 
@@ -55,7 +56,7 @@ anyone what to *do*. RideOps Analytics turns one into the other, end to end:
 
 > This project simulates a ride-hailing business for portfolio purposes. It
 > does not represent any real company, city, or driver — see
-> [Data notes & limitations](#data-notes--limitations).
+> [Data notes and limitations](#data-notes-and-limitations).
 
 ## ✦ What this is
 
@@ -122,6 +123,51 @@ notes below).
 > below) and it's one copy-paste away: drop your own PNGs into
 > `dashboard/screenshots/` and swap the table above to reference them, e.g.
 > `![Overview tab](dashboard/screenshots/overview.png)`.
+
+## ✦ How it works
+
+RideOps Analytics is structured as a single-direction data pipeline feeding
+two interchangeable, read-only front ends. No application component writes
+back to a shared mutable store at request time — every artifact the UI reads
+is a static output of an upstream, deterministic stage, which keeps the
+system easy to reason about and trivially reproducible.
+
+<p align="center">
+  <img src="dashboard/architecture.svg" alt="RideOps Analytics architecture diagram" width="100%">
+</p>
+
+**Pipeline stages**
+
+1. **Generation** (`scripts/generate_data.py`) — produces a synthetic,
+   intentionally messy raw export (`data/raw_rides.csv`) using a seeded NumPy
+   generator, so trip volumes, cancellation bias, and peak-hour demand follow
+   realistic distributions while remaining fully reproducible run to run.
+2. **Cleaning** (`scripts/clean_data.py`) — deduplicates records, normalizes
+   categorical fields (city casing, vehicle type), imputes or flags missing
+   values, and engineers the derived columns the downstream queries depend on.
+3. **Modeling & query** (`scripts/build_db.py`) — loads the cleaned dataset
+   into a local SQLite database and executes the project's six business
+   questions (`sql/business_questions.sql`) directly in SQL, writing the
+   results to `data/query_results.json`.
+4. **Shaping for the UI** (`scripts/build_new_datasets.py`) — transforms the
+   query results and underlying tables into the specific JSON contracts each
+   dashboard tab consumes (`data/dash/` for the original dashboard,
+   `data/dash2/` for the driver/heatmap/forecast/rider views).
+
+**Front ends**
+
+Both front ends are presentation-only: they fetch the generated JSON and
+render it, with no business logic duplicated between them.
+
+- `dashboard/index.html` is the original, reference implementation, built
+  against Claude's Dashboard artifact runtime (document-store-backed,
+  `dash.*` API) and rendered with D3.js. It is included as source/design
+  reference and is not intended to be opened as a standalone file.
+- `webapp/` is a self-contained React + Vite + Recharts rebuild of the same
+  nine tabs, with no claude.ai dependency. It runs with `npm run dev` for
+  local development, or is built and served from an nginx container via
+  Docker (see below) — either path reads the identical JSON files the
+  reference dashboard uses, so the two stay in lockstep by construction.
 
 ## ✦ Tech stack
 
@@ -238,7 +284,7 @@ The `public/data/` folder holds copies of `data/dash/*.json` and
 `data/dash2/*.json`; if you regenerate those with the Python pipeline above,
 re-copy them into `webapp/public/data/` to refresh the webapp too.
 
-## ✦ Data notes & limitations
+## ✦ Data notes and limitations
 
 - All data is **synthetic**, generated to mimic realistic ride-hailing
   patterns (gamma-distributed trip distances, peak-hour demand and
