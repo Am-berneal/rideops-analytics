@@ -108,6 +108,14 @@ notes below).
   <img src="dashboard/banner.png" alt="RideOps Analytics banner" width="85%">
 </p>
 
+**Prototype screens**
+
+<p align="center">
+  <img src="dashboard/screenshots/overview.png" alt="Overview tab" width="32%">
+  <img src="dashboard/screenshots/forecast.png" alt="Forecast tab" width="32%">
+  <img src="dashboard/screenshots/equity.png" alt="Equity tab" width="32%">
+</p>
+
 | Tab | Preview |
 |---|---|
 | **Overview** | KPI tiles, anomaly alerts, revenue & cancellation charts — see it live at [`webapp/src/pages/Overview.jsx`](webapp/src/pages/Overview.jsx) |
@@ -117,12 +125,12 @@ notes below).
 | **Driver** | Per-driver deep dive — [`webapp/src/pages/Driver.jsx`](webapp/src/pages/Driver.jsx) |
 | **Riders** | New-vs-repeat segmentation — [`webapp/src/pages/Riders.jsx`](webapp/src/pages/Riders.jsx) |
 
-> Live, click-through screenshots of each tab aren't checked into this repo
-> yet — run the app locally (`cd webapp && npm install && npm run dev`, see
-> [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
-> below) and it's one copy-paste away: drop your own PNGs into
-> `dashboard/screenshots/` and swap the table above to reference them, e.g.
-> `![Overview tab](dashboard/screenshots/overview.png)`.
+> The three prototype screens above are placeholders — drop your own exported
+> PNGs into `dashboard/screenshots/` using those exact file names
+> (`overview.png`, `forecast.png`, `equity.png`) and they'll render here
+> automatically. Run the app locally (`cd webapp && npm install && npm run dev`,
+> see [Running the standalone React webapp](#running-the-standalone-react-webapp-actual-localhost-dashboard)
+> below) to capture them.
 
 ## ✦ How it works
 
@@ -171,16 +179,40 @@ render it, with no business logic duplicated between them.
 
 ## ✦ Tech stack
 
-- **Python** (pandas, numpy) — synthetic data generation, cleaning, feature
-  engineering, forecasting (`numpy.polyfit`), Gini/Lorenz computation
-- **SQLite** — business-question queries (`sql/business_questions.sql`)
-- **D3.js v7** — charts in the original dashboard (bar, line, grouped bar, heatmap, Lorenz curve)
-- **React + Vite + Recharts** — the standalone local webapp in `webapp/`
-- **HTML/CSS/vanilla JS** — original dashboard front end, built on Claude's
-  Dashboard artifact framework (document-store-backed, reactive `dash.draw`
-  rendering)
-- Color system, typography, and motion spec designed in **Google Stitch**
-  (see `dashboard/design_system.md`)
+| Layer | Technology | Used for |
+|---|---|---|
+| Data generation & processing | **Python** (pandas, numpy) | Synthetic data generation, cleaning, feature engineering |
+| Forecasting & statistics | **Python** (`numpy.polyfit`) | Demand forecasting, Gini/Lorenz computation |
+| Querying | **SQLite** | Business-question queries (`sql/business_questions.sql`) |
+| Visualization (reference dashboard) | **D3.js v7** | Bar, line, grouped bar, heatmap, and Lorenz curve charts |
+| Visualization (standalone webapp) | **React + Vite + Recharts** | The local-first rebuild in `webapp/` |
+| Front end (reference dashboard) | **HTML / CSS / vanilla JS** | Built on Claude's Dashboard artifact framework — document-store-backed, reactive `dash.draw` rendering |
+| Design system | **Google Stitch** | Color system, typography, and motion spec (`dashboard/design_system.md`) |
+| Containerization | **Docker / docker-compose** | One-command pipeline + webapp reproduction |
+
+**Python (pandas, numpy)**
+Owns the data layer end to end: generating the synthetic, intentionally messy raw export, cleaning and deduplicating it, and engineering the derived fields the SQL layer and dashboards depend on.
+
+**Forecasting (`numpy.polyfit`)**
+Powers the Forecast tab's 14-day linear-trend projection and prediction band, and computes the Gini coefficient / Lorenz curve behind the Equity tab.
+
+**SQLite**
+Answers the project's six core business questions directly in SQL (`sql/business_questions.sql`), keeping the analysis reproducible and query-driven rather than hardcoded in application code.
+
+**D3.js v7**
+Drives the original reference dashboard's custom visualizations, where fine-grained control over chart rendering was needed (bar, line, grouped bar, heatmap, Lorenz curve).
+
+**React + Vite + Recharts**
+A separate, self-contained web app (`webapp/`) rebuilding the same 9 tabs with no claude.ai dependency — for running the dashboard locally with fast dev iteration.
+
+**HTML/CSS/vanilla JS**
+Powers the original dashboard's front end, built on Claude's Dashboard artifact framework — a document-store-backed architecture with reactive rendering via `dash.draw`.
+
+**Google Stitch**
+Used to design the dashboard's color system, typography, and motion spec, documented in `dashboard/design_system.md` for visual consistency across both front ends.
+
+**Docker / docker-compose**
+Lets the whole project — pipeline regeneration and the React dashboard — run with one command and no local Node/Python install (see [Running it with Docker](#running-it-with-docker)).
 
 ## ✦ Project structure
 
