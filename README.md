@@ -87,14 +87,14 @@ The dashboard is organized into 8 tabs:
 
 | Tab | What it shows |
 |---|---|
-| **Overview** | KPI summary, automatic anomaly alerts, revenue/cancellation charts |
-| **Simulator** | A what-if revenue projection — adjust fare multiplier / demand and see the projected impact |
-| **Equity** | Driver-revenue equity via a Lorenz curve + Gini coefficient |
-| **Heatmap** | City × day-of-week × hour demand heatmap |
-| **Forecast** | 14-day linear-trend demand forecast with an ~80% prediction band |
-| **Driver** | Per-driver deep dive — daily/hourly activity, revenue, cancellation rate |
-| **Riders** | New-vs-repeat rider segmentation and behavior |
-| **Methodology** | Data sources, definitions, and limitations — full transparency on what's real vs. modeled |
+| 📊 **Overview** | KPI summary, automatic anomaly alerts, revenue/cancellation charts |
+| 🎛️ **Simulator** | A what-if revenue projection — adjust fare multiplier / demand and see the projected impact |
+| ⚖️ **Equity** | Driver-revenue equity via a Lorenz curve + Gini coefficient |
+| 🔥 **Heatmap** | City × day-of-week × hour demand heatmap |
+| 📈 **Forecast** | 14-day linear-trend demand forecast with an ~80% prediction band |
+| 🚗 **Driver** | Per-driver deep dive — daily/hourly activity, revenue, cancellation rate |
+| 🧑‍🤝‍🧑 **Riders** | New-vs-repeat rider segmentation and behavior |
+| 📝 **Methodology** | Data sources, definitions, and limitations — full transparency on what's real vs. modeled |
 
 Differentiating features beyond a standard BI dashboard: automatic anomaly
 detection, a what-if simulator, a natural-language query box, driver equity
